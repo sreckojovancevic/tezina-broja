@@ -6,7 +6,7 @@
 
 *Istraživački okvir, 18. decembar 2026. Polazni tekst: Srećko Jovančević (`Informacija_masa_i_fizicki_prostor.docx`, original je u ovom folderu). Proveru brojeva i dorade (odeljci 9–11) uradio je Claude. Svi brojevi se dobijaju skriptom `provera.py`, a izlaz je u `izlaz.txt`.*
 
-> **Povod.** Srećku je neko rekao da u 1 cm³ može da stane beskonačno mnogo brojeva. **Odgovor:** matematički da, fizički ne. Fizika daje konačnu gornju granicu, oko **10⁶⁶ bitova**, i to bez ikakvog modela nosača (odeljak 9).
+> **Povod.** Srećku je neko rekao da u 1 cm³ može da stane beskonačno mnogo brojeva. **Odgovor:** matematički da, fizički ne. Fizika daje konačnu gornju granicu, oko **10⁶⁶ bitova**, bez modela materijalnog nosača, ali uz gravitacioni okvir i holografski princip (odeljak 9). Za običnu materiju od 1 g granica je mnogo niža, oko 10³⁸ bitova.
 
 ## Sažetak
 
@@ -52,7 +52,7 @@ Za ireverzibilno brisanje jednog bita na temperaturi T okolini se mora predati n
 
   Q_min = k_B T ln 2  (za četiri bita 4 k_B T ln 2).
 
-Landauer (1991) je to sažeo rečenicom *„information is physical“*: informacija mora imati fizički nosač, a njeno brisanje ima stvarnu cenu. To je ovde opravdanje da informacija fizički **postoji**. Princip, međutim, ne daje uskladištenom bitu sopstvenu masu: energija brisanja je cena procesa, a ne masa zapisa. Na 300 K ta cena je 2,87 · 10⁻²¹ J po bitu; za četiri bita njen maseni ekvivalent je oko 1,3 · 10⁻³⁷ kg, što je zanemarljivo i nije „masa broja“.
+Landauer (1991) je to sažeo rečenicom *„information is physical“*: informacija mora imati fizički nosač, a njeno brisanje ima stvarnu cenu. To je ovde opravdanje da informacija fizički **postoji**. *(Ograda, po Perplexity pregledu:)* Landauerov princip je standardan i eksperimentalno potvrđen u konkretnim sistemima (Bérut i sar., *Nature* 483, 2012), ali njegovi opšti dokazi su predmet rasprave (npr. J. Norton). Ovde se koristi kao donja granica za nepovratno brisanje, a ne kao aksiom. Princip, međutim, ne daje uskladištenom bitu sopstvenu masu: energija brisanja je cena procesa, a ne masa zapisa. Na 300 K ta cena je 2,87 · 10⁻²¹ J po bitu; za četiri bita njen maseni ekvivalent je oko 1,3 · 10⁻³⁷ kg, što je zanemarljivo i nije „masa broja“.
 
 ## 6. Klasični radijus elektrona: šta daje, a šta ne
 
@@ -68,7 +68,7 @@ Zvezdica znači da je to geometrijska referenca, a ne stvarna zapremina zapisa.
 
   1 cm³ / (3,75 · 10⁻³⁷ cm³) ≈ 2,67 · 10³⁶.
 
-Količnik je matematički tačan, ali se ne može tumačiti kao broj fizički smeštivih zapisa. Pretpostavlja da svaki zapis zauzima samo te sfere, da se sfere mogu nezavisno smestiti i da za čitanje i održavanje stanja ne treba dodatni prostor, a nijedna od tih pretpostavki nije potvrđena. Na tako malim razmerama ne mogu se zanemariti kvantna svojstva, međusobne interakcije, energija lokalizacije i stabilnost.
+Količnik je matematički tačan, ali se ne može tumačiti kao broj fizički smeštivih zapisa. Uz to, sfere se ne mogu složiti bez praznina: najgušće pakovanje zauzima oko 74 % prostora, pa bi i čisto geometrijski količnik bio oko 26 % manji. Pretpostavlja da svaki zapis zauzima samo te sfere, da se sfere mogu nezavisno smestiti i da za čitanje i održavanje stanja ne treba dodatni prostor, a nijedna od tih pretpostavki nije potvrđena. Na tako malim razmerama ne mogu se zanemariti kvantna svojstva, međusobne interakcije, energija lokalizacije i stabilnost.
 
 ## 8. Šta je potrebno za fizički proračun dostižnog kapaciteta
 
@@ -81,23 +81,23 @@ Da bi se izračunalo koliko se razlikovljivih zapisa **stvarno može napraviti**
 - **prostor i interakcije**: koliko mesta zauzima element i kako susedi utiču jedan na drugog;
 - **greške i korekciju**: da li je greška dozvoljena ili su potrebni zaštitni bitovi.
 
-## 9. Gornja granica za 1 cm³ bez ikakvog modela *(dorada, Claude)*
+## 9. Gornja granica za 1 cm³ bez modela materijalnog nosača *(dorada, Claude; ograde po Perplexity pregledu)*
 
-Odeljak 8 važi za **dostižni** kapacitet. Za **gornju granicu** model nosača nije potreban, jer je daju opšti zakoni:
+Odeljak 8 važi za **dostižni** kapacitet. Za **gornju granicu** model materijalnog nosača nije potreban, ali jeste **gravitacioni okvir**. Holografska granica pretpostavlja opštu relativnost i holografski princip, koji je dobro motivisan, ali nije dokazana teorema za svaki fizički sistem.
 
 | Granica | Uslov | Najviše bitova u 1 cm³ |
 |---|---|---|
-| **Holografska** (Bekenstein–Hawking), A/(4 l_P² ln 2) | sve što stane u sferu zapremine 1 cm³ (R = 0,62 cm), bilo kako upakovano | **≈ 6,7 · 10⁶⁵** |
-| **Bekensteinova**, 2πRE/(ħc ln 2) | sadržaj mase-energije 1 g | ≈ 1,6 · 10³⁸ |
+| **Holografska** (Bekenstein–Hawking), A/(4 l_P² ln 2) | apsolutna granica za sferu R = 0,62 cm, *uključujući gravitacioni kolaps*; dostiže je samo crna rupa te veličine (≈ 0,7 mase Zemlje), a ne kutija sa običnom materijom | **≈ 6,7 · 10⁶⁵** |
+| **Bekensteinova**, 2πRE/(ħc ln 2) | sadržaj mase-energije 1 g, realističnija granica za laboratorijsku kutiju | ≈ 1,6 · 10³⁸ |
 | Količnik iz odeljka 7 | ilustracija, bez fizike | 2,67 · 10³⁶ zapisa ≈ 1,1 · 10³⁷ bita |
 
-Ako bi se u 1 cm³ pokušalo smestiti više od holografske granice, energija zapisa bi sistem urušila u **crnu rupu**. Crna rupa poluprečnika 0,62 cm imala bi masu oko 4 · 10²⁴ kg, oko 0,7 mase Zemlje. Ni ona ne nosi beskonačno: njena entropija je upravo ta konačna granica.
+Holografska granica nije mehanizam koji „izaziva“ kolaps, nego granica doslednosti. Sistem koji bi je dostigao **već bi bio crna rupa**, a ne kutija sa zapisima. Crna rupa poluprečnika 0,62 cm imala bi masu oko 4 · 10²⁴ kg, oko 0,7 mase Zemlje. Ni ona ne nosi beskonačno: njena entropija je upravo ta konačna granica.
 
-**Zato je odgovor na povod jasan: u 1 cm³ ne može da stane beskonačno mnogo razlikovljivih brojeva.** Ilustrativni količnik iz odeljka 7 (≈ 10³⁷ bita) je ispod Bekensteinove granice za 1 g, pa nije u suprotnosti sa fizikom. Samo nije dokazan.
+**Zato je odgovor na povod: uz gravitacioni okvir i holografski princip, u 1 cm³ ne može da stane beskonačno mnogo razlikovljivih brojeva.** To je fizička posledica Bekensteinove granice, a ne čista matematička istina. Ilustrativni količnik iz odeljka 7 (≈ 10³⁷ bita) je ispod Bekensteinove granice za 1 g, pa nije u suprotnosti sa fizikom. Samo nije dokazan.
 
 ## 10. Količina informacije i dužina koda *(dorada, Claude)*
 
-Četiri bita su **dužina koda** za cifru. **Količina informacije** cifre je log₂ 10 ≈ 3,32 bita: toliko se sazna kad se otkrije koja je od deset cifara u pitanju. Sam broj nema bitove. Bitovi zavise od toga **iz kog skupa** je izabran:
+Četiri bita su **dužina koda** za cifru. **Količina informacije** cifre je log₂ 10 ≈ 3,32 bita: toliko se sazna kad se otkrije koja je od deset cifara u pitanju. Vrednost 3,32 bita važi za **ravnomernu** raspodelu i maksimum je za deset vrednosti. Ako cifre nisu jednako verovatne, informacija je manja, a ako se cifra zna unapred, iznosi nula. Sam broj nema bitove **u Šenonovom smislu**; u **algoritamskom (Kolmogorovljevom)** smislu ima opisnu dužinu, dužinu najkraćeg programa koji ga daje, koja zavisi od jezika opisa. U Šenonovom smislu bitovi zavise od toga **iz kog skupa** je broj izabran (uz ravnomernu raspodelu):
 
 | Broj 7 kao… | Informacija |
 |---|---|
@@ -114,7 +114,7 @@ Srećko: *„Beskonačno mnogo je samo n + 1, gde god da si. Ali ako je prostor 
 - To je stara razlika između **potencijalne** beskonačnosti (Aristotel): uvek može n + 1, kao pravilo bez kraja, i **aktuelne** beskonačnosti: sve odjednom, na jednom mestu. Prva je stvarna kao pravilo i na njoj stoji matematika. Druga u **ograničenom** prostoru fizički ne ide.
 - „Gužva“ je kao slika tačna: guranje sve više razlikovljivih stanja u isti prostor podiže energiju dok se sistem ne uruši u crnu rupu, i to mnogo pre beskonačnosti, već oko 10⁶⁶ bitova.
 - **Ograde.**
-  1. Preko te granice brojevi nisu besmisleni, nego fizički **nerazlikovljivi**: dva zapisa koja se ne mogu razlikovati su jedan zapis.
+  1. Preko te granice brojevi nisu besmisleni, nego fizički **nerazlikovljivi**: dva zapisa koja se ne mogu razlikovati su jedan zapis. „Razlikovljivost“ zavisi od definicije čitanja i dozvoljene greške.
   2. Prave crne rupe nastaju iz gužve **mase i energije** (urušavanje zvezda), a ne zato što je neko natrpao brojeve. Granica informacije je posledica, a ne uzrok.
   3. Da li je **ceo** svemir beskonačan, otvoreno je pitanje; ovde se tvrdi samo za ograničen prostor.
   4. Paralela je **ilustrativna** (Srećko: „govorim kao ilustrovanu paralelu“).
@@ -126,7 +126,7 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 1. Matematički skup brojeva je beskonačan. To ne znači da konačan fizički sistem može predstaviti beskonačno mnogo razlikovljivih stanja.
 2. Za jednu decimalnu cifru u fiksnom binarnom kodu potrebna su najmanje četiri bita (16 stanja). Količina informacije cifre je 3,32 bita.
 3. Iz broja bitova ne sledi univerzalni broj elektrona, masa ni zapremina.
-4. **Gornja granica za 1 cm³ je konačna, oko 6,7 · 10⁶⁵ bitova, nezavisno od nosača.** Dostižni kapacitet zahteva model iz odeljka 8.
+4. **Gornja granica za 1 cm³ je konačna: najviše oko 6,7 · 10⁶⁵ bitova (crna rupa te veličine), a za 1 g obične materije oko 1,6 · 10³⁸ bitova.** Obe granice ne zavise od vrste nosača, ali obe pretpostavljaju gravitacioni okvir. Dostižni kapacitet zahteva model iz odeljka 8.
 5. Količnik 2,67 · 10³⁶ zapisa po cm³ ostaje samo ilustracija zasnovana na zamišljenim sferama klasičnog radijusa elektrona.
 
 ## 13. Otvorena pitanja
@@ -261,6 +261,7 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 **Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 **ChatGPT** (OpenAI): spoljni pregled Lean formalizacije koji je doneo Srećko. Predložio je podelu na Deo 1 i Deo 2, postupak „formulacija → definicije → teoreme → dokaz“ i povezivanje u centralnu teoremu. Primetio je da su prva verzija `naslednik_izlazi` i slobodni model rasta (B2) bili preslabi.
 **DeepSeek**: nacrt `PrincipEnergija.lean` koji je doneo Srećko. Ideja energije kao apstraktnog tipa i procesa koji staje bez energije uneta je u ispravljenom obliku u `EnergijaProces.lean`.
+**Perplexity**: pregled celog teksta koji je doneo Srećko. Unete su njegove ograde: holografska granica uz gravitacioni okvir, Landauer kao standardan ali osporavan princip, razlika između Šenonove i Kolmogorovljeve informacije, 3,32 bita samo za ravnomernu raspodelu, kolaps kao granica doslednosti, gustina pakovanja.
 
 ## Pokretanje
 
