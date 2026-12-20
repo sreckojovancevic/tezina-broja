@@ -246,6 +246,14 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 
 **Šta rad dokazuje, a od čega polazi.** Ovaj rad ne dokazuje holografsku granicu. Polazi od nje kao prihvaćenog fizičkog okvira i izvodi posledice. Zato glavni zaključak treba čitati uslovno: **ako važi holografska granica, svaki konačan region ima konačan kapacitet razlikovljivih stanja.** Isti zaključak važi u svakom modelu koji prihvata tu granicu ili jaču. U modelima koji je odbacuju pitanje ostaje otvoreno, ali takav model mora da ponudi sopstvenu granicu, ili da prihvati beskonačan kapacitet i objasni kako izbegava probleme u koje je takav pristup istorijski vodio. Klasična fizika kontinuuma je dopuštala beskonačno mnogo stanja u konačnom prostoru, i to je vodilo u ultraljubičastu katastrofu i Gibsov paradoks, koje je rešila tek kvantna fizika, sa konačnim brojem razlikovljivih stanja. *(Formulacija: Perplexity, uz Srećkov izbor; dopuna o klasičnoj fizici: Claude.)*
 
+**Logički oblik.** Neka je H holografska granica, a C tvrdnja da 1 cm³ ne može da sadrži beskonačno mnogo razlikovljivih stanja. Rad dokazuje **H ⇒ C**: C važi u svakom modelu u kome važi H ili jača granica. Odbacivanje H ne daje ¬C, nego samo znači da ovaj argument tu ne daje odgovor. To nije slabost, nego uobičajen oblik fizičkih rezultata. Da bi se C oborio, nije dovoljno pokazati da H ne važi, jer to ruši argument, a ne zaključak. Potreban je okvir u kome 1 cm³ zaista nosi beskonačno mnogo razlikovljivih stanja. *(Perplexity; preciznost o rušenju argumenta naspram zaključka: Claude.)*
+
+**C ne zavisi samo od H.** Isti zaključak sledi i iz slabijih premisa:
+- iz **Bekensteinove granice** B (konačna energija u konačnom prostoru, bez holografskog principa): B ⇒ C;
+- iz **kvantne mehanike sa konačnom energijom**: sistem zatvoren u konačnom prostoru, sa energijom ispod neke granice, ima konačno mnogo razlikovljivih stanja (diskretan spektar), čak i bez gravitacije.
+
+Ko želi beskonačan kapacitet u 1 cm³, mora dakle da odbaci sve tri premise, a ne samo H. *(Claude.)*
+
 ## Literatura
 
 - R. Landauer, *Irreversibility and Heat Generation in the Computing Process*, IBM J. Res. Dev. 5 (1961) 183–191
