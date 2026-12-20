@@ -260,6 +260,11 @@ Zajedno sa zidom ovo daje podelu: **tok koji gubi razlike ima rep i ne vraća se
 
 **Zaključak (Srećkov Princip):** RH tvrdi nešto o beskonačno mnogo nula. Konačan nosač, kutija od 1 cm³ ili ceo vidljivi svemir (najviše oko 10¹²⁰ operacija, Lojd 2002), može je **oboriti**, ali nikad **potvrditi** proverom. Potvrditi je može samo dokaz: **dokaz je pravilo, provera je primena, a primena je uvek ograničena.** *Ograda:* ove teoreme ne govore ništa o tome gde su nule. Rezultat Platta i Trudgiana (RH do visine 3·10¹², 2021) je računarski i nije u Lean-u. Mathlib deo je proveren na Srećkovom računaru (Felix), a logika kutije i kod Claude-a.
 
+**Princip obuhvata, ali ne rešava.** Ni Riman ni Kolac ne izlaze iz okvira principa. Oba su **pravila**, tvrdnje o beskonačno mnogo slučajeva, a svaka **provera** je **primena** u konačnom nosaču. Zato važi sve što je dokazano: provera je ograničena prostorom i energijom i daje samo ishode koje princip dozvoljava (za Kolaca zid, predah ili petlju; za Rimana obaranje ili „važi do T“). Princip govori šta konačan nosač može da uradi sa tim pravilima, a ne da li su tačna. Za to je potreban dokaz, odnosno pravilo o pravilu.
+
+*Srećkova paralela:* provera je kao **motor koji radi dok ima goriva i dok se ne pokvari**. Gorivo je energija (`energetska_granica`: najviše E₀/ε koraka), a „dok se ne pokvari“ je dok postoji sistem i njegova arhitektura (prostor stanja, zid). Motor može da pređe veliki put, kao 12,4 biliona proverenih Rimanovih nula ili 2⁷¹ Kolacovih brojeva, ali ne i beskonačan. Zato nijedna vožnja ne zamenjuje kartu: dokaz.
+
+
 **Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
 
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
