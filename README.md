@@ -197,6 +197,16 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 
 *Napomena o trećem delu:* prva verzija obrnutog smera (`rast_omogucava`, B2) bila je dokazana u „slobodnom modelu“, u kome faze proizvoljno skaču i prelazi nisu modelovani. Spoljni pregled je s pravom primetio da je to preslabo. Zato je dokazan jak oblik B3: **deterministički** proces sa jednim pravilom (naslednik), fazama redom i zidom koji ne gubi razlike. Proces ostaje u fazi dok ima mesta, a kad se ona iscrpi, prelazi u prvu sledeću fazu dovoljno velikog kapaciteta. B2 je ostavljen u fajlu samo radi poređenja i nije deo centralnog principa. **Nezavisno provereno na Srećkovom računaru** (Felix, WSL, 20. 12. 2026): `lake build` (13 poslova) i Mathlib verzija sa `zid_iff` prošli su bez ijedne greške.
 
+**Energija kao uslov primene** (`Energija.lean`). *Srećko: „dok postoji energija… ako je apsolutno, samo pravilo i tada može da postoji, ali nema efekta, jer nema iz čega da razlikuje.“* Energija je **nužan uslov aktivacije**, a ne garancija ostanka u K(S). Svaka primena troši ε ≥ 1 od početne energije E₀.
+
+| Teorema | Šta kaže |
+|---|---|
+| `bez_energije_nema_primene` | **E1:** pri E₀ = 0 nijedna primena nije dozvoljena: pravilo postoji, ali nema efekta |
+| `energetska_granica` | **E2:** primena k je dozvoljena ⇔ k < E₀/ε, dakle tačno ⌊E₀/ε⌋ primena |
+| `dve_granice` | **E3:** m primena koje daju m različitih stanja u sistemu sa n stanja ⟹ m ≤ n **i** m ≤ E₀/ε; pravilo staje kod granice koja prva dođe |
+
+*Ograda:* Lean dokazuje posledice pretpostavke da svaka primena troši bar ε. Da stvarni procesi troše energiju (Landauer, odeljak 5) je fizička premisa. Ona važi za nepovratne korake, a povratni procesi u principu mogu trošiti proizvoljno malo. *Paralela:* blizu apsolutne nule sistem pada u osnovno stanje; ako je ono jedinstveno, K(S) se svodi na jedno stanje, bez razlika. Apsolutna nula se po trećem zakonu termodinamike ne može dostići.
+
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
 
 | Teorema | Šta kaže, za bilo koji konačan S |
@@ -236,7 +246,7 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 
 ## Pokretanje
 
