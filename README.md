@@ -219,6 +219,18 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 
 *Ograda:* Lean dokazuje posledice pretpostavke da svaka primena troši bar ε. Da stvarni procesi troše energiju (Landauer, odeljak 5) je fizička premisa. Ona važi za nepovratne korake, a povratni procesi u principu mogu trošiti proizvoljno malo. *Paralela:* blizu apsolutne nule sistem pada u osnovno stanje; ako je ono jedinstveno, K(S) se svodi na jedno stanje, bez razlika. Apsolutna nula se po trećem zakonu termodinamike ne može dostići.
 
+**Održivost u zatvorenom nosaču: Poenkareov povratak** (`Povratak.lean`). *Srećkova paralela:* brojevi kao fluid u zatvorenom zapremniku (ograničenom nosaču). Postoje dva načina da sistem bude održiv:
+1. **bez gubitaka:** zatvoren sistem koji ne gubi razlike vraća se u početno stanje sam od sebe, bez pumpe (Poenkare, Liuvil: nestišljiv tok);
+2. **sa gubicima:** gubitke mora da nadoknađuje pumpa, odnosno spoljna energija (Prigožin; kod nas `EnergijaProces`).
+
+| Teorema | Šta kaže |
+|---|---|
+| `povratak` | ako pravilo **ne gubi razlike** (`BezGubitka`, injektivno na K(S)), svako stanje se vraća tačno u sebe posle k koraka, 1 ≤ k ≤ n; nema repa, samo petlja |
+| `povratak_zauvek` | …i vraća se posle svakog umnoška k |
+| `gubitak_bez_povratka` | kontraprimer: pravilo „sve u 1“ gubi razliku između 0 i 1, pa se iz 0 nikad ne vraća; rep postoji |
+
+Zajedno sa zidom ovo daje podelu: **tok koji gubi razlike ima rep i ne vraća se; tok bez gubitka nema rep i vraća se zauvek, dok sistem postoji.** *Ograda:* ovo je strukturna paralela sa fluidom (isti oblik zakona održanja i gubitka), a ne tvrdnja da su brojevi fluid. Fizički Poenkareov povratak važi za zatvorene konzervativne sisteme, i to približno, uz vremena povratka koja su za makroskopske sisteme astronomski duga. U ovom diskretnom modelu povratak je tačan i najkasnije posle n koraka.
+
 **Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
 
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
@@ -270,7 +282,7 @@ Ko želi beskonačan kapacitet u 1 cm³, mora dakle da odbaci sve tri premise, a
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean/Povratak.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 **ChatGPT** (OpenAI): spoljni pregled Lean formalizacije koji je doneo Srećko. Predložio je podelu na Deo 1 i Deo 2, postupak „formulacija → definicije → teoreme → dokaz“ i povezivanje u centralnu teoremu. Primetio je da su prva verzija `naslednik_izlazi` i slobodni model rasta (B2) bili preslabi.
 **DeepSeek**: nacrt `PrincipEnergija.lean` koji je doneo Srećko. Ideja energije kao apstraktnog tipa i procesa koji staje bez energije uneta je u ispravljenom obliku u `EnergijaProces.lean`.
 **Perplexity**: pregled celog teksta koji je doneo Srećko. Unete su njegove ograde: holografska granica uz gravitacioni okvir, Landauer kao standardan ali osporavan princip, razlika između Šenonove i Kolmogorovljeve informacije, 3,32 bita samo za ravnomernu raspodelu, kolaps kao granica doslednosti, gustina pakovanja.
