@@ -177,8 +177,11 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 | `ponavljanje` | u sistemu sa n stanja, među prvih n + 1 stanja svakog procesa dva su ista |
 | `kruzi` | kad se stanje jednom ponovi, proces se posle toga ponavlja zauvek |
 | `nema_beskonacno_novih` | **glavna:** u sistemu sa n stanja nijedan niz ne može zauvek da daje međusobno različita stanja |
-| `naslednik_izlazi` | pravilo n + 1 izlazi iz K(S) = {0, …, n−1} najkasnije posle n koraka |
+| `injektivan_izlazi` | svaki proces koji stalno daje nova stanja mora u nekom trenutku izaći iz skupa od n stanja |
+| `naslednik_izlazi` | pravilo nₜ₊₁ = nₜ + 1 iz stanja x < n ostaje u K(S) = {0, …, n−1} tačno n − x koraka, a zatim izlazi (dostiže n) |
 | primer | prekoračenje: u 32-bitnom registru 4294967295 + 1 = 0 |
+
+Fajl je podeljen na dva dela: **Deo 1**, konačnost prostora stanja, važi za svako pravilo; **Deo 2**, ograničena primenljivost konkretnog pravila, na primeru naslednika. Ovu podelu je predložio spoljni AI pregled koji je doneo Srećko; on je i primetio da je prva verzija teoreme `naslednik_izlazi` bila samo aritmetička činjenica (x + n ≥ n), a ne proces. Zato je zamenjena teoremom koja prati stvarnu primenu pravila korak po korak.
 
 Provera: `cd lean && lean Princip.lean` ne daje nijednu grešku. Dokazi ne koriste `sorry`, nego samo tri standardna aksioma Lean-a (`propext`, `Classical.choice`, `Quot.sound`). Kontrola je urađena i u suprotnom smeru: namerno netačna tvrdnja je odbijena.
 

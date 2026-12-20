@@ -10,6 +10,8 @@
 
 namespace Princip
 
+/-! ## Deo 1: konačnost prostora stanja (važi za svako pravilo) -/
+
 /-- Stanje posle t primena pravila f, počev od x. -/
 def iter (f : Nat → Nat) : Nat → Nat → Nat
   | 0, x => x
@@ -69,8 +71,34 @@ theorem nema_beskonacno_novih (n : Nat) (s : Nat → Nat) (hK : ∀ t, s t < n) 
   obtain ⟨i, j, hij, _, he⟩ := pregrade n s (fun t _ => hK t)
   exact hnovo i j hij he
 
-/-- Pravilo n + 1 ne može ostati u K(S) = {0, …, n-1}: najkasnije posle n koraka izlazi. -/
-theorem naslednik_izlazi (n x : Nat) : ¬ (x + n < n) := by omega
+/-! ## Deo 2: ograničena primenljivost konkretnog pravila (naslednik, n ↦ n + 1) -/
+
+/-- Pravilo naslednika: posle t primena stanje je x + t. -/
+theorem iter_naslednik (x t : Nat) : iter (· + 1) t x = x + t := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    show iter (· + 1) t x + 1 = x + (t + 1)
+    rw [ih]; omega
+
+/-- Naslednik iz stanja x < n ostaje u K(S) = {0, …, n−1} tačno n − x koraka,
+    a u koraku n − x izlazi iz njega (dostiže stanje n). -/
+theorem naslednik_izlazi (n x : Nat) (hx : x < n) :
+    (∀ t, t < n - x → iter (· + 1) t x < n) ∧ iter (· + 1) (n - x) x = n := by
+  constructor
+  · intro t ht
+    rw [iter_naslednik]; omega
+  · rw [iter_naslednik]; omega
+
+/-- Opšti oblik: svaki proces koji stalno daje nova stanja (injektivan niz)
+    mora u nekom trenutku izaći iz skupa od n stanja. -/
+theorem injektivan_izlazi (n : Nat) (s : Nat → Nat) (hnovo : ∀ i j, i < j → s i ≠ s j) :
+    ∃ t, n ≤ s t := by
+  apply Classical.byContradiction
+  intro h
+  have hK : ∀ t, s t < n := fun t =>
+    Nat.lt_of_not_le (fun hle => h ⟨t, hle⟩)
+  exact nema_beskonacno_novih n s hK hnovo
 
 /-- Primer prekoračenja: u 32-bitnom registru posle 2³² − 1 dolazi 0. -/
 example : (4294967295 : UInt32) + 1 = 0 := by decide
