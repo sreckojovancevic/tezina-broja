@@ -35,7 +35,7 @@ theorem neograniceno_dalje (kap : Nat → Nat) (h : ∀ M, ∃ k, M < kap k) (M 
   omega
 
 /-- Faza u trenutku t: ostani u istoj fazi dok ima mesta; kad se iscrpi,
-    pređi u prvu sledeću (izabranu) fazu dovoljno velikog kapaciteta. -/
+    pređi u neku kasniju (izabranu, ne nužno prvu) fazu dovoljno velikog kapaciteta. -/
 noncomputable def faza (kap : Nat → Nat) (h : ∀ M, ∃ k, M < kap k) : Nat → Nat
   | 0 => Classical.choose (neograniceno_dalje kap h 0 0)
   | t + 1 =>
