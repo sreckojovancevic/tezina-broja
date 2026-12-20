@@ -219,6 +219,8 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 
 *Ograda:* Lean dokazuje posledice pretpostavke da svaka primena troši bar ε. Da stvarni procesi troše energiju (Landauer, odeljak 5) je fizička premisa. Ona važi za nepovratne korake, a povratni procesi u principu mogu trošiti proizvoljno malo. *Paralela:* blizu apsolutne nule sistem pada u osnovno stanje; ako je ono jedinstveno, K(S) se svodi na jedno stanje, bez razlika. Apsolutna nula se po trećem zakonu termodinamike ne može dostići.
 
+**Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
+
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
 
 | Teorema | Šta kaže, za bilo koji konačan S |
