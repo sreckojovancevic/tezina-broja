@@ -1,0 +1,9 @@
+name = "princip-opste"
+defaultTargets = ["PrincipOpste"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "PrincipOpste"

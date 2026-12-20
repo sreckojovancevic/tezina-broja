@@ -189,6 +189,17 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 
 **Ro teorema** (oblik grčkog slova ρ: rep pa petlja) je precizan oblik rečenice *„kruži dok sistem postoji“*. Ona kaže ne samo *da* proces počinje da kruži, nego i *koliko najkasnije*: posle najviše n koraka sistem prestaje da stvara nova stanja. Matematička formulacija je prvo zapisana tekstom, pa tek onda dokazana; tako je predložio spoljni AI pregled (postupak: formulacija → definicije → teoreme → dokaz → elaborat).
 
+**Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
+
+| Teorema | Šta kaže, za bilo koji konačan S |
+|---|---|
+| `nema_beskonacno_novih` | nijedan beskonačan niz u S ne daje samo nova stanja |
+| `ponavljanje`, `ponavljanje_ograniceno` | svaki proces ponovi stanje, najkasnije posle \|S\| koraka |
+| `kruzi` | posle ponavljanja proces kruži |
+| `zid_gubi_razliku`, `zid_cuva_samo_ako_nije_manja` | zid između bilo koje dve konačne arhitekture |
+
+Ovaj deo je **prvo proveren na Srećkovom računaru** (Felix, WSL, Lean v4.38.0-rc2 sa Mathlib-om, 20. 12. 2026), jer Claude-ovo okruženje nema pristup Mathlib kešu. Kontrola: samo standardni aksiomi, bez `sorry`; namerno netačna tvrdnja je odbijena. Pokretanje: `cd lean-mathlib && lake exe cache get && lake build`.
+
 **Promena arhitekture** (`Arhitektura.lean`) formalizuje prelaz u novu fazu, odnosno zid iz stripa [osnovna-nula](https://github.com/sreckojovancevic/osnovna-nula). Kroz manji svet ne prolaze sve razlike. A beskonačno mnogo novih razlika ne traži samo beskonačno pravilo, nego i **neograničen rast arhitekture**. *Ograda:* model ne tvrdi da univerzum raste neograničeno, nego samo šta bi morao da radi kad bi proizvodio beskonačno mnogo novog.
 
 Fajl `Princip.lean` je podeljen na dva dela: **Deo 1**, konačnost prostora stanja, važi za svako pravilo; **Deo 2**, ograničena primenljivost konkretnog pravila, na primeru naslednika. Ovu podelu je predložio spoljni AI pregled koji je doneo Srećko; on je i primetio da je prva verzija teoreme `naslednik_izlazi` bila samo aritmetička činjenica (x + n ≥ n), a ne proces. Zato je zamenjena teoremom koja prati stvarnu primenu pravila korak po korak.
@@ -217,7 +228,7 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 
 ## Pokretanje
 
