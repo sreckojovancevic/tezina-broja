@@ -6,7 +6,7 @@
 
 *Istraživački okvir, 18. decembar 2026. Polazni tekst: Srećko Jovančević (`Informacija_masa_i_fizicki_prostor.docx`, original je u ovom folderu). Proveru brojeva i dorade (odeljci 9–11) uradio je Claude. Svi brojevi se dobijaju skriptom `provera.py`, a izlaz je u `izlaz.txt`.*
 
-> **Povod.** Srećku je neko rekao da u 1 cm³ može da stane beskonačno mnogo brojeva. **Odgovor:** matematički da, fizički ne. Fizika daje konačnu gornju granicu, oko **10⁶⁶ bitova**, bez modela materijalnog nosača, ali uz gravitacioni okvir i holografski princip (odeljak 9). Za običnu materiju od 1 g granica je mnogo niža, oko 10³⁸ bitova.
+> **Povod.** Srećku je neko rekao da u 1 cm³ može da stane beskonačno mnogo brojeva. **Odgovor:** matematički da, fizički ne. **Ako važi holografska granica**, fizika daje konačnu gornju granicu, oko **10⁶⁶ bitova**, za sferu zapremine 1 cm³, bez obzira na materijalni nosač (odeljak 9). To nije kapacitet obične kutije sa materijom. Za običnu materiju od 1 g granica je mnogo niža, oko 10³⁸ bitova.
 
 ## Sažetak
 
@@ -93,7 +93,7 @@ Odeljak 8 važi za **dostižni** kapacitet. Za **gornju granicu** model materija
 
 Holografska granica nije mehanizam koji „izaziva“ kolaps, nego granica doslednosti. Sistem koji bi je dostigao **već bi bio crna rupa**, a ne kutija sa zapisima. Crna rupa poluprečnika 0,62 cm imala bi masu oko 4 · 10²⁴ kg, oko 0,7 mase Zemlje. Ni ona ne nosi beskonačno: njena entropija je upravo ta konačna granica.
 
-**Zato je odgovor na povod: uz gravitacioni okvir i holografski princip, u 1 cm³ ne može da stane beskonačno mnogo razlikovljivih brojeva.** To je fizička posledica Bekensteinove granice, a ne čista matematička istina. Ilustrativni količnik iz odeljka 7 (≈ 10³⁷ bita) je ispod Bekensteinove granice za 1 g, pa nije u suprotnosti sa fizikom. Samo nije dokazan.
+**Zato je odgovor na povod: ako važi holografska granica, u 1 cm³ ne može da stane beskonačno mnogo razlikovljivih brojeva.** To je fizička posledica Bekensteinove granice, a ne čista matematička istina. Ilustrativni količnik iz odeljka 7 (≈ 10³⁷ bita) je ispod Bekensteinove granice za 1 g, pa nije u suprotnosti sa fizikom. Samo nije dokazan.
 
 ## 10. Količina informacije i dužina koda *(dorada, Claude)*
 
@@ -126,7 +126,7 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 1. Matematički skup brojeva je beskonačan. To ne znači da konačan fizički sistem može predstaviti beskonačno mnogo razlikovljivih stanja.
 2. Za jednu decimalnu cifru u fiksnom binarnom kodu potrebna su najmanje četiri bita (16 stanja). Količina informacije cifre je 3,32 bita.
 3. Iz broja bitova ne sledi univerzalni broj elektrona, masa ni zapremina.
-4. **Gornja granica za 1 cm³ je konačna: najviše oko 6,7 · 10⁶⁵ bitova (crna rupa te veličine), a za 1 g obične materije oko 1,6 · 10³⁸ bitova.** Obe granice ne zavise od vrste nosača, ali obe pretpostavljaju gravitacioni okvir. Dostižni kapacitet zahteva model iz odeljka 8.
+4. **Ako važi holografska granica, gornja granica za sferu zapremine 1 cm³ je konačna: najviše oko 6,7 · 10⁶⁵ bitova (dostiže je samo crna rupa te veličine), a za 1 g obične materije oko 1,6 · 10³⁸ bitova (Bekensteinova granica).** Obe granice ne zavise od vrste materijalnog nosača. Dostižni kapacitet zahteva model iz odeljka 8.
 5. Količnik 2,67 · 10³⁶ zapisa po cm³ ostaje samo ilustracija zasnovana na zamišljenim sferama klasičnog radijusa elektrona.
 
 ## 13. Otvorena pitanja
