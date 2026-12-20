@@ -53,4 +53,15 @@ theorem zid_cuva_samo_ako_nije_manja [Fintype S] [Fintype T] (φ : S → T)
     (hφ : Injective φ) : Fintype.card S ≤ Fintype.card T :=
   Fintype.card_le_of_injective φ hφ
 
+/-- Zid kao ekvivalencija: prelaz koji čuva sve razlike postoji
+    ako i samo ako nova arhitektura nije manja. -/
+theorem zid_iff [Fintype S] [Fintype T] :
+    (∃ φ : S → T, Injective φ) ↔ Fintype.card S ≤ Fintype.card T := by
+  constructor
+  · rintro ⟨φ, hφ⟩
+    exact Fintype.card_le_of_injective φ hφ
+  · intro h
+    obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le h
+    exact ⟨e, e.injective⟩
+
 end PrincipOpste

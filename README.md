@@ -189,6 +189,14 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 
 **Ro teorema** (oblik grčkog slova ρ: rep pa petlja) je precizan oblik rečenice *„kruži dok sistem postoji“*. Ona kaže ne samo *da* proces počinje da kruži, nego i *koliko najkasnije*: posle najviše n koraka sistem prestaje da stvara nova stanja. Matematička formulacija je prvo zapisana tekstom, pa tek onda dokazana; tako je predložio spoljni AI pregled (postupak: formulacija → definicije → teoreme → dokaz → elaborat).
 
+**Centralni princip** (`CentralniPrincip.lean`). Jedna teorema, `centralni_princip`, povezuje sve delove. Svaki deo je prvo dokazan zasebno, pa tek onda spojen, kako je predložio spoljni AI pregled:
+
+1. **Konačna arhitektura:** u arhitekturi sa n stanja svako pravilo ima jedinstven rep μ i petlju λ ≥ 1, sa μ + λ ≤ n. Posle najviše n koraka više ništa novo ne nastaje, proces samo kruži (`ro_postoji`, `ro_jedinstven`).
+2. **Zid:** prelaz u novu arhitekturu čuva sve razlike **ako i samo ako** nova arhitektura nije manja (`zid_iff`).
+3. **Rast:** pravilo naslednika može zauvek da daje nova stanja kroz faze koje idu **redom**, sa zidovima koji **čuvaju sve razlike**, **ako i samo ako** kapaciteti arhitektura nisu ograničeni (`beskonacno_iff_rast_redom`, B1 ⇔ B3, `Rast.lean`).
+
+*Napomena o trećem delu:* prva verzija obrnutog smera (`rast_omogucava`, B2) bila je dokazana u „slobodnom modelu“, u kome faze proizvoljno skaču i prelazi nisu modelovani. Spoljni pregled je s pravom primetio da je to preslabo. Zato je dokazan jak oblik B3: **deterministički** proces sa jednim pravilom (naslednik), fazama redom i zidom koji ne gubi razlike. Proces ostaje u fazi dok ima mesta, a kad se ona iscrpi, prelazi u prvu sledeću fazu dovoljno velikog kapaciteta. B2 je ostavljen u fajlu samo radi poređenja i nije deo centralnog principa.
+
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
 
 | Teorema | Šta kaže, za bilo koji konačan S |
@@ -196,7 +204,7 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 | `nema_beskonacno_novih` | nijedan beskonačan niz u S ne daje samo nova stanja |
 | `ponavljanje`, `ponavljanje_ograniceno` | svaki proces ponovi stanje, najkasnije posle \|S\| koraka |
 | `kruzi` | posle ponavljanja proces kruži |
-| `zid_gubi_razliku`, `zid_cuva_samo_ako_nije_manja` | zid između bilo koje dve konačne arhitekture |
+| `zid_gubi_razliku`, `zid_cuva_samo_ako_nije_manja`, `zid_iff` | zid između bilo koje dve konačne arhitekture, kao ekvivalencija |
 
 Ovaj deo je **prvo proveren na Srećkovom računaru** (Felix, WSL, Lean v4.38.0-rc2 sa Mathlib-om, 20. 12. 2026), jer Claude-ovo okruženje nema pristup Mathlib kešu. Kontrola: samo standardni aksiomi, bez `sorry`; namerno netačna tvrdnja je odbijena. Pokretanje: `cd lean-mathlib && lake exe cache get && lake build`.
 
@@ -228,7 +236,7 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 
 ## Pokretanje
 
