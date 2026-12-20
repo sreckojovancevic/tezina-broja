@@ -245,6 +245,8 @@ Zajedno sa zidom ovo daje podelu: **tok koji gubi razlike ima rep i ne vraća se
 
 *Ograda:* podela Kolacove hipoteze na „nema netrivijalnih ciklusa“ i „nema divergentnih putanja“ je standardna (Lagarias). Lean ovde pokazuje da je u konačnoj kutiji ta podela **potpuna**.
 
+**Mali, potpuno mašinski proveren deo Kolaca** (`KolacDo1000.lean`). Teorema `kolac_do_1000`: **svi početni brojevi od 1 do 1000 stižu do predaha.** Lean sam proverava svaki broj (`decide`, bez `native_decide`, za oko 10 sekundi). Kontrole u suprotnom smeru: sa samo 150 koraka provera pada, a broj 871 stiže do 1 u tačno 178 koraka (sa 177 ne stiže). *Ograda:* ovo nije dokaz hipoteze, jer je računarski proverena daleko dalje (do 2⁷¹). Vrednost je u tome što je ovaj deo proverio dokazivač, a ne samo program.
+
 **Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
 
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
@@ -296,7 +298,7 @@ Ko želi beskonačan kapacitet u 1 cm³, mora dakle da odbaci sve tri premise, a
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean/Povratak.lean`, `lean/Kolac.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean/Povratak.lean`, `lean/Kolac.lean`, `lean/KolacDo1000.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 **ChatGPT** (OpenAI): spoljni pregled Lean formalizacije koji je doneo Srećko. Predložio je podelu na Deo 1 i Deo 2, postupak „formulacija → definicije → teoreme → dokaz“ i povezivanje u centralnu teoremu. Primetio je da su prva verzija `naslednik_izlazi` i slobodni model rasta (B2) bili preslabi.
 **DeepSeek**: nacrt `PrincipEnergija.lean` koji je doneo Srećko. Ideja energije kao apstraktnog tipa i procesa koji staje bez energije uneta je u ispravljenom obliku u `EnergijaProces.lean`.
 **Perplexity**: pregled celog teksta koji je doneo Srećko. Unete su njegove ograde: holografska granica uz gravitacioni okvir, Landauer kao standardan ali osporavan princip, razlika između Šenonove i Kolmogorovljeve informacije, 3,32 bita samo za ravnomernu raspodelu, kolaps kao granica doslednosti, gustina pakovanja.
