@@ -169,7 +169,22 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 - Pod arhitekturom univerzuma podrazumevaju se zakoni i početni uslovi. Da li je ta arhitektura nečija, razvojna ili je sama sebe osmislila, ostaje otvoreno.
 - Uloga crnih rupa u „vraćanju elemenata“ je **posebna fizička hipoteza**, a ne posledica principa. Razrađena je kao priča i strip u [osnovna-nula](https://github.com/sreckojovancevic/osnovna-nula).
 
-**Dalje: formalizacija u Lean-u** *(plan, nije urađeno)*. Deo sa pregradama je čista matematika i može se mašinski dokazati: za svaku funkciju f : K → K nad konačnim skupom K, niz x, f(x), f(f(x)), … je na kraju periodičan, pa ne postoji injektivan beskonačan niz stanja u K. U Mathlib-u za to već postoje gradivni blokovi (Fintype, princip pregrada). Arhitektonski deo (statusi, namena, projektant) nije matematička teorema i ostaje konceptualni okvir.
+**Formalizacija u Lean-u** *(urađeno 20. dec 2026; [`lean/Princip.lean`](lean/Princip.lean))*. Matematičko jezgro Principa je mašinski dokazano u čistom Lean-u 4 (v4.37.1), bez Mathlib-a. Sistem ima n stanja (prirodni brojevi manji od n), a pravilo je funkcija f, pa važi x₍ₜ₊₁₎ = f(xₜ).
+
+| Teorema | Šta kaže |
+|---|---|
+| `pregrade` | n + 1 vrednosti u n mesta: dve moraju biti iste (princip pregrada, dokaz indukcijom) |
+| `ponavljanje` | u sistemu sa n stanja, među prvih n + 1 stanja svakog procesa dva su ista |
+| `kruzi` | kad se stanje jednom ponovi, proces se posle toga ponavlja zauvek |
+| `nema_beskonacno_novih` | **glavna:** u sistemu sa n stanja nijedan niz ne može zauvek da daje međusobno različita stanja |
+| `naslednik_izlazi` | pravilo n + 1 izlazi iz K(S) = {0, …, n−1} najkasnije posle n koraka |
+| primer | prekoračenje: u 32-bitnom registru 4294967295 + 1 = 0 |
+
+Provera: `cd lean && lean Princip.lean` ne daje nijednu grešku. Dokazi ne koriste `sorry`, nego samo tri standardna aksioma Lean-a (`propext`, `Classical.choice`, `Quot.sound`). Kontrola je urađena i u suprotnom smeru: namerno netačna tvrdnja je odbijena.
+
+**Šta Lean dokazuje, a šta ne.** Lean dokazuje implikaciju: *ako* sistem ima konačno mnogo stanja, *onda* ne može zauvek da proizvodi nove razlike, ali može da kruži. Da 1 cm³ ima konačno mnogo razlikovljivih stanja nije teorema, nego fizička premisa (holografska granica, odeljak 9). Tačna rečenica je zato: *ako važi holografska granica, svi prirodni brojevi ne mogu biti zapisani kao razlikovljiva stanja u 1 cm³.* Svaki njihov konačan deo može, a svi zajedno ne mogu. Arhitektonski deo Principa (statusi, namena, projektant) nije matematička teorema i ostaje konceptualni okvir.
+
+**Srećkov dodatak (ilustracija).** *„Ultimativna beskonačnost bila bi sadržana od plutajućih osnovnih elemenata; beskonačnost uređenog sistema je ograničena i samim tim nije beskonačna.“* Za ostvarene sisteme ovo se slaže sa teoremom `nema_beskonacno_novih`: uređenost traži razlikovljiva stanja, a njih je u ograničenom prostoru konačno mnogo. Ograde: u matematici su prirodni brojevi i uređeni i beskonačni, pa tvrdnja važi za ostvarene sisteme, a ne za pravila. I neuređeno stanje u ograničenom prostoru ima konačno mnogo mikrostanja; beskonačno bi bilo samo u neograničenom prostoru.
 
 ## Status tvrdnji
 
@@ -189,12 +204,13 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 
 ## Pokretanje
 
 ```bash
-python3 provera.py    # samo standardna biblioteka Pythona
+python3 provera.py           # samo standardna biblioteka Pythona
+cd lean && lean Princip.lean  # Lean 4 (v4.37.1), bez Mathlib-a
 ```
 
 ## Licenca
