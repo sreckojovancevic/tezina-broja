@@ -183,7 +183,7 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 
 Fajl je podeljen na dva dela: **Deo 1**, konačnost prostora stanja, važi za svako pravilo; **Deo 2**, ograničena primenljivost konkretnog pravila, na primeru naslednika. Ovu podelu je predložio spoljni AI pregled koji je doneo Srećko; on je i primetio da je prva verzija teoreme `naslednik_izlazi` bila samo aritmetička činjenica (x + n ≥ n), a ne proces. Zato je zamenjena teoremom koja prati stvarnu primenu pravila korak po korak.
 
-Provera: `cd lean && lean Princip.lean` ne daje nijednu grešku. Dokazi ne koriste `sorry`, nego samo tri standardna aksioma Lean-a (`propext`, `Classical.choice`, `Quot.sound`). Kontrola je urađena i u suprotnom smeru: namerno netačna tvrdnja je odbijena.
+Provera: `cd lean && lean Princip.lean` ne daje nijednu grešku. Dokazi ne koriste `sorry`, nego samo tri standardna aksioma Lean-a (`propext`, `Classical.choice`, `Quot.sound`). Kontrola je urađena i u suprotnom smeru: namerno netačna tvrdnja je odbijena. **Nezavisno provereno 20. 12. 2026 na Srećkovom računaru** (WSL, Lean 4.37.1): `lean Princip.lean` je prošao bez ijedne greške.
 
 **Šta Lean dokazuje, a šta ne.** Lean dokazuje implikaciju: *ako* sistem ima konačno mnogo stanja, *onda* ne može zauvek da proizvodi nove razlike, ali može da kruži. Da 1 cm³ ima konačno mnogo razlikovljivih stanja nije teorema, nego fizička premisa (holografska granica, odeljak 9). Tačna rečenica je zato: *ako važi holografska granica, svi prirodni brojevi ne mogu biti zapisani kao razlikovljiva stanja u 1 cm³.* Svaki njihov konačan deo može, a svi zajedno ne mogu. Arhitektonski deo Principa (statusi, namena, projektant) nije matematička teorema i ostaje konceptualni okvir.
 
