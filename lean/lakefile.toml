@@ -1,0 +1,6 @@
+name = "princip"
+defaultTargets = ["Princip"]
+
+[[lean_lib]]
+name = "Princip"
+roots = ["Princip", "Ro"]

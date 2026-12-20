@@ -180,10 +180,14 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 | `injektivan_izlazi` | svaki proces koji stalno daje nova stanja mora u nekom trenutku izaći iz skupa od n stanja |
 | `naslednik_izlazi` | pravilo nₜ₊₁ = nₜ + 1 iz stanja x < n ostaje u K(S) = {0, …, n−1} tačno n − x koraka, a zatim izlazi (dostiže n) |
 | primer | prekoračenje: u 32-bitnom registru 4294967295 + 1 = 0 |
+| `ro_postoji` *(Ro.lean)* | **ro teorema:** svaki proces u sistemu sa n stanja ima rep μ (nova stanja) i petlju λ ≥ 1 (ponavljanje), sa μ + λ ≤ n |
+| `ro_jedinstven` *(Ro.lean)* | rep μ i petlja λ su jednoznačno određeni |
 
-Fajl je podeljen na dva dela: **Deo 1**, konačnost prostora stanja, važi za svako pravilo; **Deo 2**, ograničena primenljivost konkretnog pravila, na primeru naslednika. Ovu podelu je predložio spoljni AI pregled koji je doneo Srećko; on je i primetio da je prva verzija teoreme `naslednik_izlazi` bila samo aritmetička činjenica (x + n ≥ n), a ne proces. Zato je zamenjena teoremom koja prati stvarnu primenu pravila korak po korak.
+**Ro teorema** (oblik grčkog slova ρ: rep pa petlja) je precizan oblik rečenice *„kruži dok sistem postoji“*. Ona kaže ne samo *da* proces počinje da kruži, nego i *koliko najkasnije*: posle najviše n koraka sistem prestaje da stvara nova stanja. Matematička formulacija je prvo zapisana tekstom, pa tek onda dokazana; tako je predložio spoljni AI pregled (postupak: formulacija → definicije → teoreme → dokaz → elaborat).
 
-Provera: `cd lean && lean Princip.lean` ne daje nijednu grešku. Dokazi ne koriste `sorry`, nego samo tri standardna aksioma Lean-a (`propext`, `Classical.choice`, `Quot.sound`). Kontrola je urađena i u suprotnom smeru: namerno netačna tvrdnja je odbijena. **Nezavisno provereno 20. 12. 2026 na Srećkovom računaru** (WSL, Lean 4.37.1): `lean Princip.lean` je prošao bez ijedne greške.
+Fajl `Princip.lean` je podeljen na dva dela: **Deo 1**, konačnost prostora stanja, važi za svako pravilo; **Deo 2**, ograničena primenljivost konkretnog pravila, na primeru naslednika. Ovu podelu je predložio spoljni AI pregled koji je doneo Srećko; on je i primetio da je prva verzija teoreme `naslednik_izlazi` bila samo aritmetička činjenica (x + n ≥ n), a ne proces. Zato je zamenjena teoremom koja prati stvarnu primenu pravila korak po korak.
+
+Provera: `cd lean && lake build` gradi oba fajla bez ijedne greške. Dokazi ne koriste `sorry`, nego samo tri standardna aksioma Lean-a (`propext`, `Classical.choice`, `Quot.sound`). Kontrola je urađena i u suprotnom smeru: namerno netačna tvrdnja je odbijena. **Nezavisno provereno 20. 12. 2026 na Srećkovom računaru** (WSL, Lean 4.37.1): `lean Princip.lean` je prošao bez ijedne greške.
 
 **Šta Lean dokazuje, a šta ne.** Lean dokazuje implikaciju: *ako* sistem ima konačno mnogo stanja, *onda* ne može zauvek da proizvodi nove razlike, ali može da kruži. Da 1 cm³ ima konačno mnogo razlikovljivih stanja nije teorema, nego fizička premisa (holografska granica, odeljak 9). Tačna rečenica je zato: *ako važi holografska granica, svi prirodni brojevi ne mogu biti zapisani kao razlikovljiva stanja u 1 cm³.* Svaki njihov konačan deo može, a svi zajedno ne mogu. Arhitektonski deo Principa (statusi, namena, projektant) nije matematička teorema i ostaje konceptualni okvir.
 
@@ -207,13 +211,13 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 
 ## Pokretanje
 
 ```bash
 python3 provera.py           # samo standardna biblioteka Pythona
-cd lean && lean Princip.lean  # Lean 4 (v4.37.1), bez Mathlib-a
+cd lean && lake build         # Lean 4 (v4.37.1), bez Mathlib-a
 ```
 
 ## Licenca
