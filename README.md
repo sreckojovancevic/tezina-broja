@@ -244,6 +244,8 @@ Provera: `cd lean && lake build` gradi sve fajlove bez ijedne greške. Dokazi ne
 
 Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matematičke činjenice o kodiranju; (b) poznate konstante i principi (Landauer, Bekenstein, holografska granica); (c) ilustrativne pretpostavke (sfere rₑ, četiri elektrona, „gužva“); (d) otvorena pitanja. Klasični radijus elektrona nije stvarna zapremina, a četiri elektrona nisu dokazani minimum za četiri bita.
 
+**Šta rad dokazuje, a od čega polazi.** Ovaj rad ne dokazuje holografsku granicu. Polazi od nje kao prihvaćenog fizičkog okvira i izvodi posledice. Zato glavni zaključak treba čitati uslovno: **ako važi holografska granica, svaki konačan region ima konačan kapacitet razlikovljivih stanja.** Isti zaključak važi u svakom modelu koji prihvata tu granicu ili jaču. U modelima koji je odbacuju pitanje ostaje otvoreno, ali takav model mora da ponudi sopstvenu granicu, ili da prihvati beskonačan kapacitet i objasni kako izbegava probleme u koje je takav pristup istorijski vodio. Klasična fizika kontinuuma je dopuštala beskonačno mnogo stanja u konačnom prostoru, i to je vodilo u ultraljubičastu katastrofu i Gibsov paradoks, koje je rešila tek kvantna fizika, sa konačnim brojem razlikovljivih stanja. *(Formulacija: Perplexity, uz Srećkov izbor; dopuna o klasičnoj fizici: Claude.)*
+
 ## Literatura
 
 - R. Landauer, *Irreversibility and Heat Generation in the Computing Process*, IBM J. Res. Dev. 5 (1961) 183–191
