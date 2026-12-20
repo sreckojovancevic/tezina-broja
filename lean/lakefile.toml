@@ -3,4 +3,4 @@ defaultTargets = ["Princip"]
 
 [[lean_lib]]
 name = "Princip"
-roots = ["Princip", "Ro", "Arhitektura", "Rast", "CentralniPrincip", "Energija", "EnergijaProces", "Povratak", "Kolac", "KolacDo1000"]
+roots = ["Princip", "Ro", "Arhitektura", "Rast", "CentralniPrincip", "Energija", "EnergijaProces", "Povratak", "Kolac", "KolacDo1000", "LogikaKutije"]
