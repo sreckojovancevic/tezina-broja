@@ -137,6 +137,40 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 - Može li se promena ukupne mase sistema izmeriti ili ograničiti dovoljno precizno?
 - Kako se dostižni kapacitet menja sa temperaturom, energijom, tolerancijom greške i vremenom čuvanja?
 
+## Dodatak A: Princip ograničene primenljivosti pravila *(20. dec 2026)*
+
+**Dalji razvoj „Težine broja“: od kutije od 1 cm³ ka opštem principu.** Ceo tekst je u [`Arhitektonski_princip_ogranicene_primenljivosti_pravila.docx`](Arhitektonski_princip_ogranicene_primenljivosti_pravila.docx). Polazni tekst je Srećkov, a dopune su označene na kraju dokumenta.
+
+> **Princip (Srećko Jovančević).** Pravilo može biti matematički neograničeno definisano, a da njegova primena u konkretnom sistemu bude ograničena arhitekturom tog sistema. Postojanje pravila ne dokazuje njegovu primenu, a matematička ispravnost ne dokazuje neograničen kapacitet sistema.
+
+**Četiri statusa pravila.** Nisu međusobno zamenljivi:
+
+| Status | Značenje |
+|---|---|
+| postojanje | pravilo je definisano kao matematički ili logički objekat |
+| uključivanje | pravilo je ugrađeno u arhitekturu konkretnog sistema |
+| aktivacija | ispunjeni su uslovi za njegovu primenu |
+| primena | pravilo je stvarno izvršeno i proizvelo je promenu |
+
+**Zapis.** Pravilo se piše kao promena stanja, nₜ₊₁ = nₜ + 1, a ne kao jednakost n = n + 1, koja bi bila protivrečna. Primena je dopuštena dok rezultat ostaje u skupu stanja sistema: T_R(xₜ) ∈ K(S).
+
+**Princip pregrada** *(dopuna, Claude)*. Ako je K(S) konačan, svaki proces mora posle najviše |K(S)| koraka ili da stane, ili da izađe iz K(S), ili da ponovi stanje u kome je već bio. Dakle:
+
+> **U ograničenom sistemu ništa ne može zauvek da proizvodi nove razlike, ali može da kruži dok sistem postoji. Kad sistem prestane, ostaju samo osnovni elementi.**
+> *(Formulacija: Claude i Srećko, sa Srećkovom ispravkom „dok sistem postoji“.)*
+
+**Primeri i brojevi:**
+- **Prekoračenje registra** *(dopuna, Claude)*: u 32-bitnom registru posle 2³² − 1 dolazi 0. Pravilo nije pogrešno: prekoračen je K(S), a sistem se vraća na nulu.
+- **1 cm³**: |K(S)| ≤ 2^(6,7·10⁶⁵) razlikovljivih stanja (odeljak 9 gore).
+- **Vidljivi univerzum**: najviše oko 10¹²⁰ elementarnih operacija od Velikog praska (S. Lloyd, *Computational capacity of the universe*, Phys. Rev. Lett. 88, 237901, 2002). Toliko je puta pravilo n + 1 u njemu najviše moglo biti fizički primenjeno.
+
+**Šta se ne tvrdi.**
+- Ne tvrdi se da je univerzum konačan, ni da je beskonačan. Tvrdi se samo da se njegova neograničenost ne može zaključiti iz neograničene definisanosti pravila.
+- Pod arhitekturom univerzuma podrazumevaju se zakoni i početni uslovi. Da li je ta arhitektura nečija, razvojna ili je sama sebe osmislila, ostaje otvoreno.
+- Uloga crnih rupa u „vraćanju elemenata“ je **posebna fizička hipoteza**, a ne posledica principa. Razrađena je kao priča i strip u [osnovna-nula](https://github.com/sreckojovancevic/osnovna-nula).
+
+**Dalje: formalizacija u Lean-u** *(plan, nije urađeno)*. Deo sa pregradama je čista matematika i može se mašinski dokazati: za svaku funkciju f : K → K nad konačnim skupom K, niz x, f(x), f(f(x)), … je na kraju periodičan, pa ne postoji injektivan beskonačan niz stanja u K. U Mathlib-u za to već postoje gradivni blokovi (Fintype, princip pregrada). Arhitektonski deo (statusi, namena, projektant) nije matematička teorema i ostaje konceptualni okvir.
+
 ## Status tvrdnji
 
 Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matematičke činjenice o kodiranju; (b) poznate konstante i principi (Landauer, Bekenstein, holografska granica); (c) ilustrativne pretpostavke (sfere rₑ, četiri elektrona, „gužva“); (d) otvorena pitanja. Klasični radijus elektrona nije stvarna zapremina, a četiri elektrona nisu dokazani minimum za četiri bita.
@@ -154,8 +188,8 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 
 ## Autori
 
-**Srećko Jovančević**: polazni tekst, pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 
 ## Pokretanje
 
