@@ -187,15 +187,15 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 | `beskonacno_trazi_rast` | **rast:** ako proces kroz faze stalno daje nova stanja, kapaciteti faza nisu ograničeni |
 | `ograniceni_kapaciteti` | ako su sve arhitekture ograničene istim N, ni beskonačan niz faza ne daje beskonačno novih razlika |
 
-**Ro teorema** (oblik grčkog slova ρ: rep pa petlja) je precizan oblik rečenice *„kruži dok sistem postoji“*. Ona kaže ne samo *da* proces počinje da kruži, nego i *koliko najkasnije*: posle najviše n koraka sistem prestaje da stvara nova stanja. Matematička formulacija je prvo zapisana tekstom, pa tek onda dokazana; tako je predložio spoljni AI pregled (postupak: formulacija → definicije → teoreme → dokaz → elaborat).
+**Ro teorema** (oblik grčkog slova ρ: rep pa petlja) je precizan oblik rečenice *„kruži dok sistem postoji“*. Ona kaže ne samo *da* proces počinje da kruži, nego i *koliko najkasnije*: posle najviše n koraka sistem prestaje da stvara nova stanja. Matematička formulacija je prvo zapisana tekstom, pa tek onda dokazana; tako je predložio spoljni AI pregled (ChatGPT) (postupak: formulacija → definicije → teoreme → dokaz → elaborat).
 
-**Centralni princip** (`CentralniPrincip.lean`). Jedna teorema, `centralni_princip`, povezuje sve delove. Svaki deo je prvo dokazan zasebno, pa tek onda spojen, kako je predložio spoljni AI pregled:
+**Centralni princip** (`CentralniPrincip.lean`). Jedna teorema, `centralni_princip`, povezuje sve delove. Svaki deo je prvo dokazan zasebno, pa tek onda spojen, kako je predložio spoljni AI pregled (ChatGPT):
 
 1. **Konačna arhitektura:** u arhitekturi sa n stanja svako pravilo ima jedinstven rep μ i petlju λ ≥ 1, sa μ + λ ≤ n. Posle najviše n koraka više ništa novo ne nastaje, proces samo kruži (`ro_postoji`, `ro_jedinstven`).
 2. **Zid:** prelaz u novu arhitekturu čuva sve razlike **ako i samo ako** nova arhitektura nije manja (`zid_iff`).
 3. **Rast:** pravilo naslednika može zauvek da daje nova stanja kroz faze koje idu **redom**, sa zidovima koji **čuvaju sve razlike**, **ako i samo ako** kapaciteti arhitektura nisu ograničeni (`beskonacno_iff_rast_redom`, B1 ⇔ B3, `Rast.lean`).
 
-*Napomena o trećem delu:* prva verzija obrnutog smera (`rast_omogucava`, B2) bila je dokazana u „slobodnom modelu“, u kome faze proizvoljno skaču i prelazi nisu modelovani. Spoljni pregled je s pravom primetio da je to preslabo. Zato je dokazan jak oblik B3: **deterministički** proces sa jednim pravilom (naslednik), fazama redom i zidom koji ne gubi razlike. Proces ostaje u fazi dok ima mesta, a kad se ona iscrpi, prelazi u prvu sledeću fazu dovoljno velikog kapaciteta. B2 je ostavljen u fajlu samo radi poređenja i nije deo centralnog principa. **Nezavisno provereno na Srećkovom računaru** (Felix, WSL, 20. 12. 2026): `lake build` (13 poslova) i Mathlib verzija sa `zid_iff` prošli su bez ijedne greške.
+*Napomena o trećem delu:* prva verzija obrnutog smera (`rast_omogucava`, B2) bila je dokazana u „slobodnom modelu“, u kome faze proizvoljno skaču i prelazi nisu modelovani. Spoljni pregled (ChatGPT) je s pravom primetio da je to preslabo. Zato je dokazan jak oblik B3: **deterministički** proces sa jednim pravilom (naslednik), fazama redom i zidom koji ne gubi razlike. Proces ostaje u fazi dok ima mesta, a kad se ona iscrpi, prelazi u prvu sledeću fazu dovoljno velikog kapaciteta. B2 je ostavljen u fajlu samo radi poređenja i nije deo centralnog principa. **Nezavisno provereno na Srećkovom računaru** (Felix, WSL, 20. 12. 2026): `lake build` (13 poslova) i Mathlib verzija sa `zid_iff` prošli su bez ijedne greške.
 
 **Energija kao uslov primene** (`Energija.lean`). *Srećko: „dok postoji energija… ako je apsolutno, samo pravilo i tada može da postoji, ali nema efekta, jer nema iz čega da razlikuje.“* Energija je **nužan uslov aktivacije**, a ne garancija ostanka u K(S). Svaka primena troši ε ≥ 1 od početne energije E₀.
 
@@ -220,7 +220,7 @@ Ovaj deo je **prvo proveren na Srećkovom računaru** (Felix, WSL, Lean v4.38.0-
 
 **Promena arhitekture** (`Arhitektura.lean`) formalizuje prelaz u novu fazu, odnosno zid iz stripa [osnovna-nula](https://github.com/sreckojovancevic/osnovna-nula). Kroz manji svet ne prolaze sve razlike. A beskonačno mnogo novih razlika ne traži samo beskonačno pravilo, nego i **neograničen rast arhitekture**. *Ograda:* model ne tvrdi da univerzum raste neograničeno, nego samo šta bi morao da radi kad bi proizvodio beskonačno mnogo novog.
 
-Fajl `Princip.lean` je podeljen na dva dela: **Deo 1**, konačnost prostora stanja, važi za svako pravilo; **Deo 2**, ograničena primenljivost konkretnog pravila, na primeru naslednika. Ovu podelu je predložio spoljni AI pregled koji je doneo Srećko; on je i primetio da je prva verzija teoreme `naslednik_izlazi` bila samo aritmetička činjenica (x + n ≥ n), a ne proces. Zato je zamenjena teoremom koja prati stvarnu primenu pravila korak po korak.
+Fajl `Princip.lean` je podeljen na dva dela: **Deo 1**, konačnost prostora stanja, važi za svako pravilo; **Deo 2**, ograničena primenljivost konkretnog pravila, na primeru naslednika. Ovu podelu je predložio spoljni AI pregled (ChatGPT) koji je doneo Srećko; on je i primetio da je prva verzija teoreme `naslednik_izlazi` bila samo aritmetička činjenica (x + n ≥ n), a ne proces. Zato je zamenjena teoremom koja prati stvarnu primenu pravila korak po korak.
 
 Provera: `cd lean && lake build` gradi sve fajlove bez ijedne greške. Dokazi ne koriste `sorry`, nego samo tri standardna aksioma Lean-a (`propext`, `Classical.choice`, `Quot.sound`). Kontrola je urađena i u suprotnom smeru: namerno netačna tvrdnja je odbijena. **Nezavisno provereno 20. 12. 2026 na Srećkovom računaru** (WSL, Lean 4.37.1): `lean Princip.lean` je prošao bez ijedne greške, a zatim i `lake build` za oba fajla, uključujući ro teoremu (*Build completed successfully*).
 
@@ -247,6 +247,7 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
 **Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**ChatGPT** (OpenAI): spoljni pregled Lean formalizacije koji je doneo Srećko. Predložio je podelu na Deo 1 i Deo 2, postupak „formulacija → definicije → teoreme → dokaz“ i povezivanje u centralnu teoremu. Primetio je da su prva verzija `naslednik_izlazi` i slobodni model rasta (B2) bili preslabi.
 
 ## Pokretanje
 
