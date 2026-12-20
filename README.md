@@ -205,6 +205,18 @@ Jednom rečenicom: **n + 1 je pravilo koje nema kraj, a prostor ima kapacitet ko
 | `energetska_granica` | **E2:** primena k je dozvoljena ⇔ k < E₀/ε, dakle tačno ⌊E₀/ε⌋ primena |
 | `dve_granice` | **E3:** m primena koje daju m različitih stanja u sistemu sa n stanja ⟹ m ≤ n **i** m ≤ E₀/ε; pravilo staje kod granice koja prva dođe |
 
+**Proces koji stoji kad nema energije** (`EnergijaProces.lean`). Energija je ovde **apstraktan tip** sa predikatom „dostupna“, bez pretpostavke o jedinicama. Proces u trenutku t primenjuje pravilo ako je energija dostupna, a inače **stoji**.
+
+| Teorema | Šta kaže |
+|---|---|
+| `bez_energije_stoji` | bez energije stanje se ne menja: pravilo postoji, ali nema efekta |
+| `posle_energije_nista` | ako energije nema od trenutka N, posle N se ništa ne menja |
+| `sva_stanja_do_N` | svako stanje koje proces ikada dostigne javlja se već među prvih N + 1, ma koliko K(S) bio velik |
+| `ro_sa_energijom` | ni neograničena energija ne produžava petlju: krug najkasnije posle n koraka |
+| `energija_nije_dovoljna` | energija je potreban, ali ne i dovoljan uslov za beskonačnu novinu |
+
+*Poreklo:* ideju (apstraktan tip energije, proces koji staje bez energije) dao je **DeepSeek**, u nacrtu koji je doneo Srećko. Taj nacrt se nije kompajlirao: nedostajao je import, `λ` je korišćeno kao ime, a teorema o broju primena bila je dokazana preko Nat kao da je konačan. Imao je dva `sorry` i jednu praznu teoremu („A ∨ True“). Ključna greška bila je u modelu: proces bez energije nije bio ograničen, pa je tvrdnja o broju koraka bila netačna. U ispravljenom modelu proces bez energije **stoji**, i sve teoreme su dokazane bez `sorry`.
+
 *Ograda:* Lean dokazuje posledice pretpostavke da svaka primena troši bar ε. Da stvarni procesi troše energiju (Landauer, odeljak 5) je fizička premisa. Ona važi za nepovratne korake, a povratni procesi u principu mogu trošiti proizvoljno malo. *Paralela:* blizu apsolutne nule sistem pada u osnovno stanje; ako je ono jedinstveno, K(S) se svodi na jedno stanje, bez razlika. Apsolutna nula se po trećem zakonu termodinamike ne može dostići.
 
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
@@ -246,8 +258,9 @@ Ovo je istraživački okvir, a ne nova fizička teorija. Odvojeni su: (a) matema
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripta `provera.py` i ova GitHub verzija teksta.
 **ChatGPT** (OpenAI): spoljni pregled Lean formalizacije koji je doneo Srećko. Predložio je podelu na Deo 1 i Deo 2, postupak „formulacija → definicije → teoreme → dokaz“ i povezivanje u centralnu teoremu. Primetio je da su prva verzija `naslednik_izlazi` i slobodni model rasta (B2) bili preslabi.
+**DeepSeek**: nacrt `PrincipEnergija.lean` koji je doneo Srećko. Ideja energije kao apstraktnog tipa i procesa koji staje bez energije uneta je u ispravljenom obliku u `EnergijaProces.lean`.
 
 ## Pokretanje
 
