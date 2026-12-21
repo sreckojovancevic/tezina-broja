@@ -275,6 +275,22 @@ Zajedno sa zidom ovo daje podelu: **tok koji gubi razlike ima rep i ne vraća se
 
 U matematici je odgovor potpun: lokalno pravilo daje globalnu granicu. *Ograda za društvo:* zakon je pravilo, a čuvari su primena. Regres „ko čuva čuvare“ prestaje tek kad je zakon zaista utkan u **svaki** deo, kad je svako anarh u Srećkovom smislu. Inače se pitanje pomera na „ko tumači zakon“. Srodno u političkoj teoriji: Medison, *Federalistički spisi* br. 51, granica ugrađena u strukturu vlasti.
 
+**Sistem je sam sebi granica** *(21. dec 2026; Srećkovo tumačenje invarijante, uz Claude-ove preciznosti)*. *Srećko:* sistem sa ovim principom ne mora imati **ogradu** u smislu kutije od 1 cm³; može da zadrži oblik bez narušavanja strukture, jer je sam sebi granica.
+- **Ograda** je zid spolja koji drži sadržaj. **Granica** je skup K u kome sistem ostaje. Teorema `invarijanta` pokazuje da ograda nije potrebna kad svaki korak pravila čuva granicu: granicu tada nosi samo pravilo. Kad pravilo prestane da je čuva, potrebna je ograda spolja ili sistem izlazi (`naslednik_ne_cuva`).
+- *Paralela iz fizike:* zakoni održanja. Planeta nema ogradu, ali je održanje energije i momenta drži na putanji. Zakon sam pravi granicu.
+- **Ekspanzija** zavisi od dve stvari. **Arhitektura** određuje *kako* sistem može da raste (`beskonacno_iff_rast_redom`: beskonačna novina traži arhitekturu koja proširuje sopstveni kapacitet). **Energija** određuje *koliko dugo* (`dve_granice`: najviše E₀/ε koraka). U zatvorenom sistemu i energija je unutrašnja, pa ekspanzija zavisi samo od njega; u otvorenom zavisi i od onoga što ulazi spolja (pumpa, `EnergijaProces`).
+
+**Apstrakcija kao nacrt bez paljenja** *(21. dec 2026; definicija Srećkova, ograde Claude)*. *Srećko:* bez energije sistem je aparat, samo nacrt; funkcionalan i živ postaje tek **paljenjem**, kad dobije energiju.
+
+> **Definicija.** *Apstrakcija je pravilo u statusu postojanja, bez aktivacije: postoji, ali bez energije nema efekta.* Sagledavanje nacrta mehanizma bez njegovog delovanja znači **nepristrasnost funkcionalnosti**.
+
+U četiri statusa pravila: *postojanje* je nacrt, *uključivanje* je sastavljen aparat, *aktivacija* je paljenje (energija), *primena* je rad. Apstraktno je ono što staje pre aktivacije (`bez_energije_stoji`). Isto pravilo, upaljeno u nosaču, postaje konkretno i odmah dobija sve granice: prostor, energiju i arhitekturu.
+
+*Ograde (Claude):*
+- Ovo se slaže sa standardnim filozofskim kriterijumom da su apstraktni objekti (brojevi, pravila, oblici) **kauzalno inertni**: broj 7 ništa ne gura. Definicija dodaje *kada* apstrakcija prestaje: u trenutku paljenja.
+- Reč „apstrakcija“ ima i starije značenje, **apstrahovanje**: izdvajanje bitnog uz odbacivanje detalja (Aristotel). Definicija pokriva apstraktne objekte, a ne to značenje.
+- Nepristrasnost je **prema primeni, ne prema mogućnosti.** Nacrt ne odlučuje da li će se, kada i za šta mehanizam upaliti (isti nacrt noža služi kuhinji ili šteti). Ali nacrt već određuje *šta je moguće*: K(S). Nacrt pumpe ne postaje sat, ma koliko energije dobio. U Lean-u: teoreme o `proces` važe za svaku energiju, pa se dokazuju bez paljenja, a granica je ipak već zapisana u definiciji. **Nacrt ne odlučuje šta će se desiti, ali odlučuje šta može da se desi.**
+
 **Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
 
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
