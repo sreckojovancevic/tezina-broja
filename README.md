@@ -291,6 +291,21 @@ U četiri statusa pravila: *postojanje* je nacrt, *uključivanje* je sastavljen 
 - Reč „apstrakcija“ ima i starije značenje, **apstrahovanje**: izdvajanje bitnog uz odbacivanje detalja (Aristotel). Definicija pokriva apstraktne objekte, a ne to značenje.
 - Nepristrasnost je **prema primeni, ne prema mogućnosti.** Nacrt ne odlučuje da li će se, kada i za šta mehanizam upaliti (isti nacrt noža služi kuhinji ili šteti). Ali nacrt već određuje *šta je moguće*: K(S). Nacrt pumpe ne postaje sat, ma koliko energije dobio. U Lean-u: teoreme o `proces` važe za svaku energiju, pa se dokazuju bez paljenja, a granica je ipak već zapisana u definiciji. **Nacrt ne odlučuje šta će se desiti, ali odlučuje šta može da se desi.**
 
+**Ramanudžan i Kazimir u kutiji: šta preživi svaku granicu** *(21. dec 2026; pitanje Srećkovo, račun i ograde Claude; [`ramanudzan_kutija.py`](ramanudzan_kutija.py))*. *Srećko:* da li Princip uokviruje i Ramanudžanovo sumiranje 1 + 2 + 3 + … = −1/12, i da li to stoji i u kvantnoj mehanici?
+
+- **Kao primena, zbir nema vrednost.** Delimični zbirovi rastu bez granice (kao naslednik, izlaze iz svake kutije).
+- **U konačnoj kutiji** veličine N, sa glatkim presekom η, važi S(N) = Σ n·η(n/N) = **C·N² − 1/12** + (član koji nestaje kad N raste). C zavisi od kutije (oblika preseka), a **−1/12 ne zavisi**. Isto se dobija kao ζ(−1) = −1/12, preko analitičkog produženja zeta funkcije.
+- **Kazimirov efekat** (kvantna mehanika): energija nulte tačke modova između dve ploče je divergentan zbir istog oblika. Fizički presek postoji, jer na visokim frekvencijama ploče više nisu ogledala. Deo koji zavisi od preseka je ista gustina energije kao i spolja, pa ne daje silu. Silu daje samo deo nezavisan od preseka: u 1D −π/(24a), iz ζ(−1); u 3D pritisak −π²ħc/(240a⁴), iz ζ(−3) = 1/120. **Izmereno:** Lamoreaux 1997 (oko 5 %), Mohideen i Roy 1998 (oko 1 %).
+
+Skript pokazuje oba slučaja sa dva različita preseka (eksponencijalnim i Gausovim): ostatak teži ka −1/12, odnosno −π/(24a), nezavisno od preseka i od veličine kutije. Kontrola: **oštar zid** (saberi do N pa stani) daje N(N+1)/2, bez −1/12. Ovaj rezultat traži **glatku** granicu.
+
+> **Uokvirenje.** −1/12 je ono što od beskonačnog zbira ostaje kad se izbaci deo koji zavisi od granice sistema: **pravilo je ono što preživi svaku kutiju, sve ostalo je kutija.** U fizici je merljivo upravo samo to.
+
+*Ograde (Claude):*
+- Princip ne **izvodi** −1/12. Izvodi ga analiza (analitičko produženje zeta funkcije; za glatke preseke rezultat je lepo izložio T. Tao). Princip daje **tumačenje** šta ta vrednost jeste.
+- „1 + 2 + 3 + … = −1/12“ kao jednakost običnog zbira je **netačna**. Kao izjava o delu koji ne zavisi od glatkog preseka, tačna je.
+- Tumačenje Kazimirove sile kao energije vakuuma je **sporno**: R. L. Jaffe (2005) pokazao je da se ista sila dobija i kao van der Waalsova sila između atoma u pločama, bez energije vakuuma. Sila je izmerena, a njeno poreklo se tumači na dva načina. Uokvirenje važi u oba, jer ni u jednom merljivi rezultat ne zavisi od preseka.
+
 **Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
 
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
@@ -351,6 +366,7 @@ Ko želi beskonačan kapacitet u 1 cm³, mora dakle da odbaci sve tri premise, a
 
 ```bash
 python3 provera.py           # samo standardna biblioteka Pythona
+python3 ramanudzan_kutija.py # Ramanudžan i Kazimir u kutiji
 cd lean && lake build         # Lean 4 (v4.37.1), bez Mathlib-a
 ```
 
