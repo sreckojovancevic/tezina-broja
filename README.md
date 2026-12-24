@@ -326,6 +326,27 @@ Skript pokazuje oba slučaja sa dva različita preseka (eksponencijalnim i Gauso
 - „1 + 2 + 3 + … = −1/12“ kao jednakost običnog zbira je **netačna**. Kao izjava o delu koji ne zavisi od glatkog preseka, tačna je.
 - Tumačenje Kazimirove sile kao energije vakuuma je **sporno**: R. L. Jaffe (2005) pokazao je da se ista sila dobija i kao van der Waalsova sila između atoma u pločama, bez energije vakuuma. Sila je izmerena, a njeno poreklo se tumači na dva načina. Uokvirenje važi u oba, jer ni u jednom merljivi rezultat ne zavisi od preseka.
 
+**Kutija univerzuma: oblik, trajanje, rast** *(24. dec 2026; misli Srećkove, preciznosti i ograde Claude)*. *Srećko:* ako se kutija sagleda kroz invarijantu, kao pravilo koje samo sebe održava, ostaje pitanje koliko dugo može da postoji i da se širi. Pitanje se deli na tri, i svako ima svoj odgovor u dokazanom:
+
+| pitanje | odgovara | teorema |
+|---|---|---|
+| **gde je** sistem (oblik) | invarijanta: ako svaki korak čuva granicu, sistem je u njoj zauvek | `invarijanta` |
+| **koliko dugo** radi (trajanje) | energija: najviše E₀/ε koraka; posle toga kutija ne nestaje, nego **stoji** i vraća se u nacrt | `dve_granice`, `bez_energije_stoji` |
+| **koliko raste** (širenje) | arhitektura: beskonačno širenje traži arhitekturu koja sama povećava kapacitet | `beskonacno_iff_rast_redom` |
+
+U fizici postoji i sloj koji modeli nemaju: **održavanje granice samo troši energiju.** Ćelija, plamen i zvezda drže oblik samo dok kroz njih teče energija (Prigožinove disipativne strukture). Kad tok stane, granica se raspada (drugi zakon), osim u idealizovanom zatvorenom sistemu bez gubitka, koji se vraća zauvek (`povratak`).
+
+**Isto za univerzum:**
+- **oblik** su prirodni zakoni, isti u svakom delu;
+- **trajanje** je zaliha razlika iz početka niske entropije. Kad se iscrpi, dolazi toplotna smrt: ravnoteža u kojoj se ništa ne razlikuje (slika Osnovne Nule);
+- **rast** je širenje prostora, ali uz kosmološku konstantu postoji horizont i sa njim konačno mnogo razlikovljivih stanja, oko 10¹²². Univerzum se širi, a ipak ostaje kutija.
+
+*Srećkova preformulacija:* ukupna energija nije slobodan zbir, nego je raspoređena unutar unapred zadatog limita, invarijante **H**, odnosno fizičkog **C**. To je tačnije od „energije kao goriva“, jer u svemiru koji se širi ukupna energija u opštoj relativnosti **nije globalno očuvana**. Unapred zadat je **kapacitet**: Bekenštajn (S ≤ 2πkER/ħc: energija i veličina zajedno ograničavaju broj razlika) i entropija horizonta S = 3πc³/(GħΛ) ≈ 10¹²², određena jednom konstantom Λ. **Očuvan je okvir, a ne gorivo.** *Ograda:* to važi ako je Λ konstanta. Merenja DESI (2024–25) nagoveštavaju, sa oko 3–4σ, da tamna energija možda slabi; ako se to potvrdi, ni granica C nije unapred fiksirana.
+
+*Srećkova slika:* univerzum je **suptilni SUS motor**. Gorivo traje koliko traje, kao kod kola. Slika je termodinamički tačna: motor radi zbog **razlike** (vruće gorivo, hladan izduv), a svemir radi zbog zalihe razlika. Gorivo je početak niske entropije, rad su strukture (zvezde, planete, život), izduv je toplota u hladan prostor, a motor staje u toplotnoj smrti. Konkretan primer je **Zemlja, toplotni motor između Sunca (oko 5800 K) i kosmičkog pozadinskog zračenja (2,7 K)**. Za svaki primljeni foton sa Sunca vraća u nebo oko 20 hladnijih. Ne hrani nas energija Sunca, jer otprilike koliko primimo toliko i izračimo, nego razlika između vrelog Sunca i hladnog neba. *Ograde:* SUS motor ima okolinu za izduv, a univerzum nema „spolja“, pa izduv ostaje unutra kao rastuća entropija. Klip gore-dole bio bi ciklični svemir, a za njega nema potvrde.
+
+*Srećko:* **motor ostaje motor**. Posle toplotne smrti univerzum ostaje **neaktivno pravilo**: status postojanja bez aktivacije, apstrakcija sopstvenog nacrta (vidi „Apstrakcija kao nacrt bez paljenja“). Zakoni važe, ali nema razlika na kojima bi delovali. Da li se neaktivno pravilo ponovo pali, otvoreno je. Spekulativne mogućnosti su dve: kvantne fluktuacije u ravnoteži, u nezamislivo dugom vremenu, i Penrouzova konformna ciklična kosmologija, u kojoj prazan, ohlađen svemir geometrijski postaje vreo početak novog. Ova druga je najbliža Osnovnoj Nuli, ali nije potvrđena.
+
 **Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
 
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
