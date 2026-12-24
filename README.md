@@ -260,6 +260,22 @@ Zajedno sa zidom ovo daje podelu: **tok koji gubi razlike ima rep i ne vraća se
 
 **Zaključak (Srećkov Princip):** RH tvrdi nešto o beskonačno mnogo nula. Konačan nosač, kutija od 1 cm³ ili ceo vidljivi svemir (najviše oko 10¹²⁰ operacija, Lojd 2002), može je **oboriti**, ali nikad **potvrditi** proverom. Potvrditi je može samo dokaz: **dokaz je pravilo, provera je primena, a primena je uvek ograničena.** *Ograda:* ove teoreme ne govore ništa o tome gde su nule. Rezultat Platta i Trudgiana (RH do visine 3·10¹², 2021) je računarski i nije u Lean-u. Mathlib deo je proveren na Srećkovom računaru (Felix), a logika kutije i kod Claude-a.
 
+**Goldbah u kutiji** *(24. dec 2026; pitanje Srećkovo, „ne dokaz, nego pokaz“; kod Claude; [`lean/Goldbah.lean`](lean/Goldbah.lean))*. Goldbahova hipoteza (1742) kaže da je svaki paran broj veći od 2 zbir dva prosta broja.
+
+| Teorema | Šta kaže |
+|---|---|
+| `goldbah_iff_sve_kutije` | Goldbah važi ⇔ važi u svakoj konačnoj kutiji |
+| **`goldbah_oboriv`** | **¬Goldbah ⇔ postoji konačna kutija u kojoj provera pada.** Jedan paran broj bez para bi je srušio. |
+| `kutija_monotona` | ko važi do N, važi i do svake manje granice |
+| **`goldbah_do_1000`** | svi parni brojevi od 4 do 1000 su zbir dva prosta. Lean sam proverava svaki (`decide`, bez `native_decide`), za oko 4 sekunde |
+| `jeProst_tacno` | brza provera prostosti (deljenje do √n) je ispravna: dokazano, ne pretpostavljeno |
+
+Kontrole: samo standardni aksiomi, bez `sorry`; `jeProst 999 = true` je odbijeno (999 = 27 · 37), kao i namerno netačna tvrdnja. Prostost je ovde definisana bez Mathlib-a (bar 2 i bez delioca od 2 do n − 1).
+
+**Pokaz u 1 cm³.** Hipoteza je računarski proverena do 4·10¹⁸ (T. Oliveira e Silva, S. Herzog, S. Pardi, 2014), dakle za brojeve od oko 62 binarne cifre. Kutija od 1 cm³ (ako važi holografska granica) dozvoljava brojeve od oko 6,7·10⁶⁵ binarnih cifara. Kao kod Kolaca i Rimana: kutija Goldbaha može da obori, ali ne i da potvrdi. Proverom se dolazi samo do „važi do N“, a potvrditi ga može samo dokaz.
+
+*Ograde:* slabija verzija (svaki neparan broj veći od 5 je zbir tri prosta) dokazana je (H. Helfgott, 2013). Jaka verzija, ova, ostaje otvorena. Hardi i Litlvud su pokazali da bi, uz uopštenu Rimanovu hipotezu, izuzetaka moglo biti najviše vrlo malo, pa i Goldbah stoji na istim nosačima kao Riman: nulama L-funkcija.
+
 **Princip obuhvata, ali ne rešava.** Ni Riman ni Kolac ne izlaze iz okvira principa. Oba su **pravila**, tvrdnje o beskonačno mnogo slučajeva, a svaka **provera** je **primena** u konačnom nosaču. Zato važi sve što je dokazano: provera je ograničena prostorom i energijom i daje samo ishode koje princip dozvoljava (za Kolaca zid, predah ili petlju; za Rimana obaranje ili „važi do T“). Princip govori šta konačan nosač može da uradi sa tim pravilima, a ne da li su tačna. Za to je potreban dokaz, odnosno pravilo o pravilu.
 
 *Srećkova paralela:* provera je kao **motor koji radi dok ima goriva i dok se ne pokvari**. Gorivo je energija (`energetska_granica`: najviše E₀/ε koraka), a „dok se ne pokvari“ je dok postoji sistem i njegova arhitektura (prostor stanja, zid). Motor može da pređe veliki put, kao 12,4 biliona proverenih Rimanovih nula ili 2⁷¹ Kolacovih brojeva, ali ne i beskonačan. Zato nijedna vožnja ne zamenjuje kartu: dokaz.
