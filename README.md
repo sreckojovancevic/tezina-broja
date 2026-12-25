@@ -347,6 +347,46 @@ U fizici postoji i sloj koji modeli nemaju: **održavanje granice samo troši en
 
 *Srećko:* **motor ostaje motor**. Posle toplotne smrti univerzum ostaje **neaktivno pravilo**: status postojanja bez aktivacije, apstrakcija sopstvenog nacrta (vidi „Apstrakcija kao nacrt bez paljenja“). Zakoni važe, ali nema razlika na kojima bi delovali. Da li se neaktivno pravilo ponovo pali, otvoreno je. Spekulativne mogućnosti su dve: kvantne fluktuacije u ravnoteži, u nezamislivo dugom vremenu, i Penrouzova konformna ciklična kosmologija, u kojoj prazan, ohlađen svemir geometrijski postaje vreo početak novog. Ova druga je najbliža Osnovnoj Nuli, ali nije potvrđena.
 
+**Kutija za nule zete: veliki eksponenti, težina nule i crna rupa** *(25. dec 2026; pitanja Srećkova, račun i ograde Claude; [`tezina_nule.py`](tezina_nule.py))*.
+
+*Lojdova kutija.* Ceo svemir je od Velikog praska mogao da izvede najviše oko **10¹²⁰ elementarnih operacija**, nad oko 10⁹⁰ bita (S. Lloyd, *Computational capacity of the universe*, 2002, iz Margolus–Levitinove granice). Granica je već kvantna, pa važi i za kvantne računare. Isti red veličine ima i kapacitet horizonta (oko 10¹²² bita), jer oba dolaze iz istih konstanti.
+
+*Šta kutija dozvoljava za nule.* Kutija ne ograničava **visinu**, nego **broj operacija**. Jedna nula na visini T košta oko √(T/2π) operacija (Riman–Zigel) ili oko T^(4/13) (Hiari). Brojevi su red veličine, bez konstanti:
+
+| visina | jedna nula (Hiari) | jedna nula (Riman–Zigel) | u Lojdovoj kutiji |
+|---|---|---|---|
+| 10¹¹⁹ | ~10³⁷ op. | ~10⁵⁹ op. | da |
+| 10¹³⁰ | ~10⁴⁰ op. | ~4·10⁶⁴ op. | da |
+| **zid za jednu nulu** | visina ~10³⁹⁰ | visina ~10²⁴¹ | granica |
+
+- **Pojedinačne nule** čak i na 10¹³⁰ su unutar kutije svemira, ali daleko van kutije Zemlje (po gruboj proceni stotine miliona godina, i da ceo svet računa samo to).
+- **Sve nule** do 10¹²⁰ nisu u kutiji: ima ih oko 4·10¹²¹, više nego što svemir ima operacija.
+- Stanje danas: kompletno i rigorozno do visine 3·10¹² (Plat i Trudžijan), u Lean kernelu do oko 10⁸ (248 miliona nula, repo smmercuri/zeta), uzorci oko 10²³. U ovom okruženju 10 nula oko 10¹²-te nule traje 11 s, a 1000 nula iznad visine 10¹² nije završeno ni za 5 minuta.
+- Kvantni računar može da pomeri zid, ako bi postojao brži algoritam, a takav za nule zete nije poznat. Kutiju ne može da ukine.
+
+*Težina jedne nule (Landauer na 2,7 K, m = E/c²).* **Pravilo nema težinu; zapis je sitan; put do nule je težak.**
+
+| | zapis (visina + 20 decimala) | računanje (svaka operacija nepovratna) |
+|---|---|---|
+| visina 10¹¹⁹ | ~1,4·10⁻³⁷ kg | 1,2 grama (Hiari) |
+| visina 10¹³⁰ | 1,5·10⁻³⁷ kg (502 bita) | 2,9 kg (Hiari); 1,2·10²⁵ kg, oko dve Zemlje (Riman–Zigel) |
+
+Na nekoj visini cena jedne nule premaši masu-energiju svemira, i tu je kutija. *Ograde:* Landauer je donja granica za nepovratne operacije. Povratno računanje može da je zaobiđe, ali plaća na drugom mestu (memorija, vreme, brisanje na kraju). Na sobnoj temperaturi sve je oko 100 puta teže.
+
+*Kraj je crna rupa.* *Srećko:* „znači eksplozija?“ Pre implozija: računar u koji se natrpa sve više energije da bi brže računao na kraju se uruši u crnu rupu (S. Lloyd, *Ultimate physical limits to computation*, 2000: „krajnji laptop“ je sabijen do crne rupe). Pokušaj da se primena progura preko kutije vraća sve u osnovne elemente, u **Osnovnu Nulu**. To je ista granica kao kod 1 cm³: najveći mogući sadržaj razlika u prostoru (Bekenštajn–Hoking).
+
+*Iznad zida nula opstaje kao pravilo* (Srećko). Ni na Zemlji ni u svemiru kao računaru ne može se izračunati, ali važi, jer je dokaz rekao za sve, a ne za izbrojane: Alpögeov dokaz, ako izdrži recenziju (vidi stanje RH gore). *Preciznost:* dokaz kaže da pravilo važi van domašaja svakog fizičkog računanja, u sistemu aksioma u kome je izveden. Ne govori ništa o fizičkom prostoru izvan vidljivog svemira, jer nule nisu u prostoru, nego u matematici. U prostoru je samo njihova **primena**: zapis, računanje, zvuk ([`kapric/pi`](https://github.com/sreckojovancevic/prica-sa-claudeom-riman-nula/tree/main/kapric/pi)). Da li postoji fizički sistem čiji su energetski nivoi baš te nule (Beri–Kiting), otvoreno je.
+
+**Osnovna Nula: definicija** *(25. dec 2026; definicija Srećkova, uporišta Claude)*.
+
+> **Osnovna Nula je početak koji u sebi nosi nacrt celine.** U nuli se prepoznaje pravilo, a sama nula se smatra početkom.
+
+Matematička uporišta, za analitičke strukture:
+- **u jednoj tački:** analitička funkcija je potpuno određena svim svojim izvodima u jednoj tački (Tejlorov red; u nuli Maklorenov). Analitičko produženje iz malog dela je jednoznačno;
+- **u skupu nula:** ξ(s) = ξ(0)·∏(1 − s/ρ). Funkcija se potpuno rekonstruiše samo iz mesta gde je nula (Adamar), a preko eksplicitne formule nule daju i proste brojeve. Svaka Rimanova nula nosi otisak **svih** prostih, a svaki prost otisak **svih** nula. Para „ova nula, ovaj prost“ nema.
+
+*Ograda:* to važi za analitičke („krute“) strukture. Ima funkcija kod kojih jedna tačka ne govori ništa o ostatku, a da li je svet tako krut, otvoreno je pitanje. Pravilo u nuli nema težinu; težinu dobija tek primena u nosaču (vidi „Apstrakcija kao nacrt bez paljenja“).
+
 **Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
 
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
@@ -398,7 +438,7 @@ Ko želi beskonačan kapacitet u 1 cm³, mora dakle da odbaci sve tri premise, a
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean/Povratak.lean`, `lean/Kolac.lean`, `lean/KolacDo1000.lean`, `lean/LogikaKutije.lean`, `lean/Invarijanta.lean`, `lean/Goldbah.lean`, `lean-mathlib/RimanKutija.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripte `provera.py` i `ramanudzan_kutija.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean/Povratak.lean`, `lean/Kolac.lean`, `lean/KolacDo1000.lean`, `lean/LogikaKutije.lean`, `lean/Invarijanta.lean`, `lean/Goldbah.lean`, `lean-mathlib/RimanKutija.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripte `provera.py`, `ramanudzan_kutija.py` i `tezina_nule.py` i ova GitHub verzija teksta.
 **ChatGPT** (OpenAI): spoljni pregled Lean formalizacije koji je doneo Srećko. Predložio je podelu na Deo 1 i Deo 2, postupak „formulacija → definicije → teoreme → dokaz“ i povezivanje u centralnu teoremu. Primetio je da su prva verzija `naslednik_izlazi` i slobodni model rasta (B2) bili preslabi.
 **DeepSeek**: nacrt `PrincipEnergija.lean` koji je doneo Srećko. Ideja energije kao apstraktnog tipa i procesa koji staje bez energije uneta je u ispravljenom obliku u `EnergijaProces.lean`.
 **Perplexity**: pregled celog teksta koji je doneo Srećko. Unete su njegove ograde: holografska granica uz gravitacioni okvir, Landauer kao standardan ali osporavan princip, razlika između Šenonove i Kolmogorovljeve informacije, 3,32 bita samo za ravnomernu raspodelu, kolaps kao granica doslednosti, gustina pakovanja.
@@ -408,6 +448,7 @@ Ko želi beskonačan kapacitet u 1 cm³, mora dakle da odbaci sve tri premise, a
 ```bash
 python3 provera.py           # samo standardna biblioteka Pythona
 python3 ramanudzan_kutija.py # Ramanudžan i Kazimir u kutiji
+python3 tezina_nule.py       # težina jedne nule zete i zid kutije
 cd lean && lake build         # Lean 4 (v4.37.1), bez Mathlib-a
 ```
 
