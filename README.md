@@ -280,6 +280,22 @@ Kontrole: samo standardni aksiomi, bez `sorry`; `jeProst 999 = true` je odbijeno
 
 *Ograde:* slabija verzija (svaki neparan broj veći od 5 je zbir tri prosta) dokazana je (H. Helfgott, 2013). Jaka verzija, ova, ostaje otvorena. Hardi i Litlvud su pokazali da bi, uz uopštenu Rimanovu hipotezu, izuzetaka moglo biti najviše vrlo malo, pa i Goldbah stoji na istim nosačima kao Riman: nulama L-funkcija. Alpögeov dokaz (vidi gore) obuhvata i uopštenu RH za Dirihleove L-funkcije. Ako izdrži, taj uslovni rezultat postaje bezuslovan: izuzetaka od Goldbaha bi bilo najviše vrlo malo, ali Goldbah time i dalje nije dokazan.
 
+**Robin u kutiji** *(27. dec 2026; povod: video sa Facebook-a „5040 je poslednji“, pitanje Srećkovo; kod Claude; [`lean/Robin.lean`](lean/Robin.lean), [`robin_kutija.py`](robin_kutija.py), [`robin_sertifikati.py`](robin_sertifikati.py))*. G. Robin je 1984. dokazao: Rimanova hipoteza važi ⇔ za svako n > 5040 važi **σ(n) < e^γ · n · ln ln n**, gde je σ(n) zbir delilaca, a e^γ = 1,7810724… Linija e^γ je ista ona brojačka slika kao stepenice: zbir delilaca prema glatkom trendu, a pitanje je da li odstupanje ikad pređe granicu.
+
+| Provera | Rezultat |
+|---|---|
+| sito σ(n) do 10⁷ (`robin_kutija.py`) | liniju prelazi tačno **26** brojeva, od 3 do **5040**; posle toga nijedan |
+| najbliži posle 5040 | **10.080**, sa 1,755814, ispod linije za 0,025 (isto kao u videu) |
+| kolosalno obilni „šampioni“, grade se od prostih | 1.317 cifara: ispod za 0,0034; 130.249 cifara: 0,00021; 1.303.210 cifara: **0,000055**. Prilaze liniji, ali je ne prelaze, isto kao u videu |
+| **`prelaze_26`** (Lean) | svih 26 brojeva od 3 do 5040 prelazi liniju |
+| **`ne_prelaze`** (Lean) | 5041, 7560, **10.080**, 15.120, 27.720 i 55.440 ne prelaze |
+| `sigma_tacno` (Lean) | Lean sam računa σ(n) za sva 32 broja (`decide`) |
+| `robin_oboriv` | kriterijum pada ⇔ postoji konačna kutija u kojoj provera pada |
+
+Lean u ovom projektu nema realne brojeve ni ln (bez Mathlib-a). Zato je most do ln napisan u celim brojevima: ln n ≤ a/b sledi iz n^b ≤ e^a, a to iz celobrojne nejednakosti n^b · 10⁶ᵃ ≤ 2718281ᵃ. Isto važi za ln ln n i za donje granice. Lean proverava tačne vrednosti σ(n) i sve te nejednakosti, sa stepenima od preko 100.000 cifara, za oko 20 sekundi; stepenovanje kvadriranjem je dokazano ispravnim (`pw_tacno`). Spolja ostaju samo dve činjenice: 2,718281 < e < 2,718282 i 1,781072 < e^γ < 1,781073. Kontrole: `prelaze_26` i `ne_prelaze` ne zavise ni od jednog aksioma; obrnuti sertifikati (10.080 „prelazi“, 5040 „ne prelazi“) se odbijaju.
+
+*Ograde:* Robinova teorema (RH ⇔ kriterijum) ovde nije formalizovana, nego se koristi kao poznat rezultat. Konačna provera, ma koliko velika, ne potvrđuje kriterijum, isto kao kod Goldbaha. Video na kraju navodi dokaz uz AI od 20. novembra 2026, a to je Alpögeov dokaz (vidi stanje RH gore). Ako on izdrži recenziju, nijedan broj posle 5040 nikad neće preći liniju.
+
 **Princip obuhvata, ali ne rešava.** Ni Riman ni Kolac ne izlaze iz okvira principa. Oba su **pravila**, tvrdnje o beskonačno mnogo slučajeva, a svaka **provera** je **primena** u konačnom nosaču. Zato važi sve što je dokazano: provera je ograničena prostorom i energijom i daje samo ishode koje princip dozvoljava (za Kolaca zid, predah ili petlju; za Rimana obaranje ili „važi do T“). Princip govori šta konačan nosač može da uradi sa tim pravilima, a ne da li su tačna. Za to je potreban dokaz, odnosno pravilo o pravilu.
 
 *Srećkova paralela:* provera je kao **motor koji radi dok ima goriva i dok se ne pokvari**. Gorivo je energija (`energetska_granica`: najviše E₀/ε koraka), a „dok se ne pokvari“ je dok postoji sistem i njegova arhitektura (prostor stanja, zid). Motor može da pređe veliki put, kao 12,4 biliona proverenih Rimanovih nula ili 2⁷¹ Kolacovih brojeva, ali ne i beskonačan. Zato nijedna vožnja ne zamenjuje kartu: dokaz. Za Rimana je karta, po svemu sudeći, stigla 20. novembra 2026 (vidi stanje RH gore).
@@ -438,7 +454,7 @@ Ko želi beskonačan kapacitet u 1 cm³, mora dakle da odbaci sve tri premise, a
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean/Povratak.lean`, `lean/Kolac.lean`, `lean/KolacDo1000.lean`, `lean/LogikaKutije.lean`, `lean/Invarijanta.lean`, `lean/Goldbah.lean`, `lean-mathlib/RimanKutija.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripte `provera.py`, `ramanudzan_kutija.py` i `tezina_nule.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean/Povratak.lean`, `lean/Kolac.lean`, `lean/KolacDo1000.lean`, `lean/LogikaKutije.lean`, `lean/Invarijanta.lean`, `lean/Goldbah.lean`, `lean/Robin.lean`, `lean-mathlib/RimanKutija.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripte `provera.py`, `ramanudzan_kutija.py`, `tezina_nule.py`, `robin_kutija.py` i `robin_sertifikati.py` i ova GitHub verzija teksta.
 **ChatGPT** (OpenAI): spoljni pregled Lean formalizacije koji je doneo Srećko. Predložio je podelu na Deo 1 i Deo 2, postupak „formulacija → definicije → teoreme → dokaz“ i povezivanje u centralnu teoremu. Primetio je da su prva verzija `naslednik_izlazi` i slobodni model rasta (B2) bili preslabi.
 **DeepSeek**: nacrt `PrincipEnergija.lean` koji je doneo Srećko. Ideja energije kao apstraktnog tipa i procesa koji staje bez energije uneta je u ispravljenom obliku u `EnergijaProces.lean`.
 **Perplexity**: pregled celog teksta koji je doneo Srećko. Unete su njegove ograde: holografska granica uz gravitacioni okvir, Landauer kao standardan ali osporavan princip, razlika između Šenonove i Kolmogorovljeve informacije, 3,32 bita samo za ravnomernu raspodelu, kolaps kao granica doslednosti, gustina pakovanja.
@@ -449,6 +465,8 @@ Ko želi beskonačan kapacitet u 1 cm³, mora dakle da odbaci sve tri premise, a
 python3 provera.py           # samo standardna biblioteka Pythona
 python3 ramanudzan_kutija.py # Ramanudžan i Kazimir u kutiji
 python3 tezina_nule.py       # težina jedne nule zete i zid kutije
+python3 robin_kutija.py      # Robinov kriterijum: 26 prelazaka, 5040, šampioni (pip install numpy mpmath)
+python3 robin_sertifikati.py # celobrojni sertifikati za lean/Robin.lean
 cd lean && lake build         # Lean 4 (v4.37.1), bez Mathlib-a
 ```
 
