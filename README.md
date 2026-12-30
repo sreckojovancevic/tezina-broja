@@ -403,6 +403,24 @@ Matematička uporišta, za analitičke strukture:
 
 *Ograda:* to važi za analitičke („krute“) strukture. Ima funkcija kod kojih jedna tačka ne govori ništa o ostatku, a da li je svet tako krut, otvoreno je pitanje. Pravilo u nuli nema težinu; težinu dobija tek primena u nosaču (vidi „Apstrakcija kao nacrt bez paljenja“).
 
+**Piksel holograma, saturacija i dva budžeta kutije** *(30. dec 2026; pitanja i formulacije Srećkove, brojevi i ograde Claude)*.
+
+*Srećko:* Plankova dužina ne obesmišljava prostor-vreme, nego upućuje na stvaranje crne rupe, odnosno na **saturaciju**. Piksel je deo holograma, u smislu **jedinica holograma**, i kao takav je stvaran i postojan.
+
+- **Jedinica holograma.** Holografska granica meri kapacitet u Plankovim površinama na obodu: najviše jedan bit na svakih 4·ln 2 · l_P² ≈ 7·10⁻⁷⁰ m² granice. l_P je sastavljena samo od konstanti (ħ, G, c), pa je ista svuda i uvek: piksel ne menja veličinu.
+- **Crna rupa i „kraj prostor-vremena“ su isti događaj.** Merenje razdaljine manje od l_P traži toliko energije da nastaje crna rupa čiji je horizont veći od onoga što se meri. Rezolucija se ne gubi zato što je prostor besmislen, nego zato što je **kutija puna**. Crna rupa je sistem sa C = H (vidi „Osnovna Nula“ i [osnovna-nula](https://github.com/sreckojovancevic/osnovna-nula)).
+- **Saturacija = C / H**, gde je H holografski plafon, a C stvarni kapacitet (uvek H ≥ C). Plankova dužina nije stepen saturacije, nego jedinica u kojoj se oba mere. Za 1 cm³: H ≈ 8·10⁶⁵ bita (6 cm² oboda), a gram vode nosi C ≈ 4·10²³ bita (termodinamička entropija), pa je saturacija ≈ **5·10⁻⁴³**. Obična materija je praktično prazna kutija.
+- **Dva budžeta.** Broj mogućih stanja (C ≤ H) je prostor, ograničen površinom. Vreme nije broj mogućnosti u okviru, nego broj **prelaza** između stanja, ograničen energijom: najviše 2E/(πħ) u sekundi (Margolus–Levitin; vidi [vreme-tumacenje](https://github.com/sreckojovancevic/vreme-tumacenje), vreme kao kapacitet za promenu). Crna rupa dostiže oba maksimuma zajedno (Lojd: crna rupa kao krajnji računar).
+
+| budžet | šta meri | čime je ograničen |
+|---|---|---|
+| prostor, C ≤ H | koliko stanja može da postoji | površinom oboda, u Plankovim jedinicama |
+| vreme | koliko prelaza može da se dogodi | energijom |
+
+*Ograde.* (1) **Jedinica nije pločica.** U pravom hologramu informacija o jednoj tački razmazana je po celoj ploči, a i u AdS/CFT granična teorija je neprekidna, sa konačnim brojem stanja, a ne mreža piksela. Doslovna mreža prostora sa korakom l_P je i testirana: fotoni gama-bleska GRB 090510 (satelit Fermi, 2009), vrlo različitih energija, stigli su posle oko 7 milijardi godina skoro istovremeno, što isključuje linearno „zrnjenje“ do iznad Plankove skale; Fermilabov Holometar (2015) nije našao holografski šum u očekivanom obliku. Stvaran je **broj**, kapacitet, a ne raspored pločica. (2) **Postojanost okvira svemira** (~10¹²² bita) važi ako je Λ konstanta; DESI (2024–25) nagoveštava, sa oko 3–4σ, da tamna energija možda slabi. Piksel bi ostao isti, ali bi se menjala veličina ploče. (3) Da li je prostor-vreme na Plankovoj skali zrnasto ili samo nemerljivo, otvoreno je pitanje kvantne gravitacije.
+
+**Gustina omotača i „prostor“ zete.** Gustina nula koju daje sam omotač (π i faktorijel) je (1/2π)·ln(t/2π): 0,13 nula po jedinici kod prve nule, 0,81 na visini 1.000, 4,28 na 3·10¹². Opšte, za L-funkciju stepena d i konduktora q: (d/2π)·ln(q·t/2π), pa gustina čita **temelj** svake zgrade u naselju zeta funkcija. Po Vejlovom zakonu gustina spektra odaje dimenziju i zapreminu prostora u kom sistem živi („može li se čuti oblik bubnja“, Kac 1966); kod zete rast (T/2π)·ln(T/2π) ne odgovara nijednom običnom zatvorenom prostoru. Kandidat Berrija i Kitinga (1999) za Rimanov operator, H = xp, generator je **dilatacija**, ravnomernog širenja x → eᵗx. *Ograde:* operator nije konstruisan do kraja, pa je to pravac, a ne rezultat; t u zeti nema jedinicu, pa brzina širenja svemira iz zete ne sledi bez rečnika između t i kosmičkog vremena, koji ne postoji. Eksplicitna formula radi u oba smera (prosti ↔ nule), pa zeta nije motor koji pravi polje, nego bliže **detektoru**: transformacija koja strukturu prostih prevodi u spektar, a omotač je kućište instrumenta.
+
 **Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
 
 **Opšti oblik, uz Mathlib** (`lean-mathlib/PrincipOpste.lean`). Iste teoreme važe za **bilo koji konačan skup stanja S**, a ne samo za brojeve 0…n−1: registre, konfiguracije, čestice, bilo šta, dok ih ima konačno mnogo.
