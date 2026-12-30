@@ -419,6 +419,15 @@ Matematička uporišta, za analitičke strukture:
 
 *Ograde.* (1) **Jedinica nije pločica.** U pravom hologramu informacija o jednoj tački razmazana je po celoj ploči, a i u AdS/CFT granična teorija je neprekidna, sa konačnim brojem stanja, a ne mreža piksela. Doslovna mreža prostora sa korakom l_P je i testirana: fotoni gama-bleska GRB 090510 (satelit Fermi, 2009), vrlo različitih energija, stigli su posle oko 7 milijardi godina skoro istovremeno, što isključuje linearno „zrnjenje“ do iznad Plankove skale; Fermilabov Holometar (2015) nije našao holografski šum u očekivanom obliku. Stvaran je **broj**, kapacitet, a ne raspored pločica. (2) **Postojanost okvira svemira** (~10¹²² bita) važi ako je Λ konstanta; DESI (2024–25) nagoveštava, sa oko 3–4σ, da tamna energija možda slabi. Piksel bi ostao isti, ali bi se menjala veličina ploče. (3) Da li je prostor-vreme na Plankovoj skali zrnasto ili samo nemerljivo, otvoreno je pitanje kvantne gravitacije.
 
+**Haos u kutiji** *(30. dec 2026; pitanje Srećkovo, kod i ograde Claude; [`haos_kutija.py`](haos_kutija.py))*. *Srećko:* teorema iz kutije nije definisala šta ako je sama kutija haos. Teorema to preživljava, i čak odgovara: `ponavljanje` kaže da u kutiji sa konačno mnogo stanja svaki niz posle najviše |S| koraka ponovi neko stanje; `kruzi` kaže da posle toga **determinističko** pravilo zauvek kruži. Deterministički haos (Lorenc; logistička mapa) traži beskonačnu preciznost, pa u konačnoj kutiji postaje veoma dug ciklus:
+
+| kutija za logističku mapu x → 3,99·x·(1−x) | broj stanja | ponavljanje posle | dužina ciklusa |
+|---|---|---|---|
+| float16 | 65.536 | 7 koraka | 5 |
+| float32 | ~4,3 milijarde | 1638 koraka | 1577 |
+
+Isto je kod generatora „slučajnih“ brojeva (Mersenne Twister: period 2¹⁹⁹³⁷ − 1, ogroman, ali konačan). Ako je proces pravi slučaj, `ponavljanje` i dalje važi (stanja se ponavljaju), a `kruzi` ne (nema pravila koje ga vraća istim putem). Posledica: **pravi, beskonačno neponovljiv haos ne može postojati u konačnoj kutiji**; neponavljanje traži beskonačnu kutiju, što je `Arhitektura.lean` već rekla (beskonačno mnogo novog traži neograničen rast arhitekture). Šire o haosu kao neiznađenom pravilu, nosaču pravila i idempotentnosti: [vreme-tumacenje](https://github.com/sreckojovancevic/vreme-tumacenje), odeljak 10.
+
 **Gustina omotača i „prostor“ zete.** Gustina nula koju daje sam omotač (π i faktorijel) je (1/2π)·ln(t/2π): 0,13 nula po jedinici kod prve nule, 0,81 na visini 1.000, 4,28 na 3·10¹². Opšte, za L-funkciju stepena d i konduktora q: (d/2π)·ln(q·t/2π), pa gustina čita **temelj** svake zgrade u naselju zeta funkcija. Po Vejlovom zakonu gustina spektra odaje dimenziju i zapreminu prostora u kom sistem živi („može li se čuti oblik bubnja“, Kac 1966); kod zete rast (T/2π)·ln(T/2π) ne odgovara nijednom običnom zatvorenom prostoru. Kandidat Berrija i Kitinga (1999) za Rimanov operator, H = xp, generator je **dilatacija**, ravnomernog širenja x → eᵗx. *Ograde:* operator nije konstruisan do kraja, pa je to pravac, a ne rezultat; t u zeti nema jedinicu, pa brzina širenja svemira iz zete ne sledi bez rečnika između t i kosmičkog vremena, koji ne postoji. Eksplicitna formula radi u oba smera (prosti ↔ nule), pa zeta nije motor koji pravi polje, nego bliže **detektoru**: transformacija koja strukturu prostih prevodi u spektar, a omotač je kućište instrumenta.
 
 **Pregled koda** ([`lean/PREGLED.md`](lean/PREGLED.md)): teorema po teorema, sa isečcima i opisom svakog dokaza. Odeljke 1–6 napisao je DeepSeek iz stvarnog koda, a Claude ih je proverio; nastavak (7–10) i ispravku autorstva napisao je Claude.
@@ -485,6 +494,7 @@ python3 ramanudzan_kutija.py # Ramanudžan i Kazimir u kutiji
 python3 tezina_nule.py       # težina jedne nule zete i zid kutije
 python3 robin_kutija.py      # Robinov kriterijum: 26 prelazaka, 5040, šampioni (pip install numpy mpmath)
 python3 robin_sertifikati.py # celobrojni sertifikati za lean/Robin.lean
+python3 haos_kutija.py       # haos u kutiji: logistička mapa ulazi u ciklus (pip install numpy)
 cd lean && lake build         # Lean 4 (v4.37.1), bez Mathlib-a
 ```
 
