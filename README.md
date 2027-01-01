@@ -471,6 +471,16 @@ Ovaj deo je **prvo proveren na Srećkovom računaru** (Felix, WSL, Lean v4.38.0-
 
 Isti nacrt daje ili rast bez kraja ili stabilnu kutiju; odluka je unutar sistema. Pojam je blizak **autopoezi** (Maturana i Varela: sistem sam proizvodi svoju granicu). *Ograda:* teorema ne kaže šta je održivost, nego samo šta sledi kad je ona deo pravila. Ušlo je u rad, verzija 1.2 (folder [`rad/`](rad/)).
 
+**Morfan sistem** *(1. jan 2027; ideja Srećkova, Lean Claude; [`lean/MorfanSistem.lean`](lean/MorfanSistem.lean))*. Sistem je morfan ako u nacrtu ima **dozvolu** da menja sopstveno pravilo („ako ne možeš ovde, prilagodi te parametre i pokušaj ponovo“); dozvola sama je nacrt i ne menja se. Model: stanje s < n, pravilo r < m, a dozvola D(s, r) daje sledeće pravilo. Lestvica emergencije je u [vreme-tumacenje](https://github.com/sreckojovancevic/vreme-tumacenje), odeljak 12.
+
+| teorema | kaže |
+|---|---|
+| `bez_dozvole` | bez dozvole pravilo ostaje ono sa kojim je sistem počeo (bez aksioma) |
+| `morfan_ponavlja` | i sa dozvolom, u kutiji sa n stanja i m pravila par (stanje, pravilo) se ponovi u najviše m·n koraka |
+| `morfan_kruzi`, `morfan_u_kutiji` | posle ponavljanja sistem kruži zauvek |
+
+Promena pravila sama ne izlazi iz kutije: učenje bez rasta kapaciteta se vrti u krug, a novo donosi tek rast (samoodrživi rast) ili izlazak iz kutije. *Ograda:* ovo je model, ne teorija svesti.
+
 Fajl `Princip.lean` je podeljen na dva dela: **Deo 1**, konačnost prostora stanja, važi za svako pravilo; **Deo 2**, ograničena primenljivost konkretnog pravila, na primeru naslednika. Ovu podelu je predložio spoljni AI pregled (ChatGPT) koji je doneo Srećko; on je i primetio da je prva verzija teoreme `naslednik_izlazi` bila samo aritmetička činjenica (x + n ≥ n), a ne proces. Zato je zamenjena teoremom koja prati stvarnu primenu pravila korak po korak.
 
 Provera: `cd lean && lake build` gradi sve fajlove bez ijedne greške. Dokazi ne koriste `sorry`, nego samo tri standardna aksioma Lean-a (`propext`, `Classical.choice`, `Quot.sound`). Kontrola je urađena i u suprotnom smeru: namerno netačna tvrdnja je odbijena. **Nezavisno provereno 20. 12. 2026 na Srećkovom računaru** (WSL, Lean 4.37.1): `lean Princip.lean` je prošao bez ijedne greške, a zatim i `lake build` za oba fajla, uključujući ro teoremu (*Build completed successfully*).
@@ -507,7 +517,7 @@ Ko želi beskonačan kapacitet u 1 cm³, mora dakle da odbaci sve tri premise, a
 ## Autori
 
 **Srećko Jovančević**: polazni tekst, Princip ograničene primenljivosti pravila (Dodatak A), pitanje o beskonačnosti u 1 cm³, Landauer kao opravdanje fizičnosti informacije, paralela „gužva / crna rupa za beskonačnost“, naziv „Težina broja“.
-**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean/Povratak.lean`, `lean/Kolac.lean`, `lean/KolacDo1000.lean`, `lean/LogikaKutije.lean`, `lean/Invarijanta.lean`, `lean/Goldbah.lean`, `lean/Robin.lean`, `lean/DinamickaArhitektura.lean`, `lean/SamoodrziviRast.lean`, `lean-mathlib/RimanKutija.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripte `provera.py`, `ramanudzan_kutija.py`, `tezina_nule.py`, `robin_kutija.py`, `robin_sertifikati.py` i `haos_kutija.py` i ova GitHub verzija teksta.
+**Claude** (Anthropic, Claude Opus 5.5): dopune Dodatka A (princip pregrada, prekoračenje, brojevi za K(S), napomena o arhitekturi), Lean formalizacija (`lean/Princip.lean`, `lean/Ro.lean`, `lean/Arhitektura.lean`, `lean/Rast.lean`, `lean/CentralniPrincip.lean`, `lean/Energija.lean`, `lean/EnergijaProces.lean`, `lean/Povratak.lean`, `lean/Kolac.lean`, `lean/KolacDo1000.lean`, `lean/LogikaKutije.lean`, `lean/Invarijanta.lean`, `lean/Goldbah.lean`, `lean/Robin.lean`, `lean/DinamickaArhitektura.lean`, `lean/SamoodrziviRast.lean`, `lean/MorfanSistem.lean`, `lean-mathlib/RimanKutija.lean`, `lean-mathlib/PrincipOpste.lean`), provera svih brojeva, odeljci 9 i 10, ograde u odeljku 11, skripte `provera.py`, `ramanudzan_kutija.py`, `tezina_nule.py`, `robin_kutija.py`, `robin_sertifikati.py` i `haos_kutija.py` i ova GitHub verzija teksta.
 **ChatGPT** (OpenAI): spoljni pregled Lean formalizacije koji je doneo Srećko. Predložio je podelu na Deo 1 i Deo 2, postupak „formulacija → definicije → teoreme → dokaz“ i povezivanje u centralnu teoremu. Primetio je da su prva verzija `naslednik_izlazi` i slobodni model rasta (B2) bili preslabi.
 **DeepSeek**: nacrt `PrincipEnergija.lean` koji je doneo Srećko. Ideja energije kao apstraktnog tipa i procesa koji staje bez energije uneta je u ispravljenom obliku u `EnergijaProces.lean`.
 **Perplexity**: pregled celog teksta koji je doneo Srećko. Unete su njegove ograde: holografska granica uz gravitacioni okvir, Landauer kao standardan ali osporavan princip, razlika između Šenonove i Kolmogorovljeve informacije, 3,32 bita samo za ravnomernu raspodelu, kolaps kao granica doslednosti, gustina pakovanja.
