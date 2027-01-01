@@ -1,5 +1,9 @@
 # Težina broja
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25861022.svg)](https://doi.org/10.5281/zenodo.25861022)
+
+> **Rad (1. jan 2027):** *The Principle of Bounded Applicability: a Philosophical Framework with a Machine-Checked Core*, preprint na Zenodu, DOI [10.5281/zenodo.25861022](https://doi.org/10.5281/zenodo.25861022); PDF i LaTeX u folderu [`rad/`](rad/), citiranje u [`CITATION.cff`](CITATION.cff).
+
 **Informacija, masa i granice fizičkog prostora: od četvorobitnog zapisa do kapaciteta zapremine od 1 cm³**
 
 *Srodan rad: [Priča sa Claude-om oko Rimana i nule](https://github.com/sreckojovancevic/prica-sa-claudeom-riman-nula).*

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Ako koristite ovaj rad, citirajte ga ovako. / If you use this work, please cite it as below."
+title: "The Principle of Bounded Applicability: a Philosophical Framework with a Machine-Checked Core"
+authors:
+  - family-names: "Jovančević"
+    given-names: "Srećko"
+    affiliation: "Independent researcher, Belgrade, Serbia"
+version: "1.1"
+date-released: "2027-01-01"
+doi: "10.5281/zenodo.25861022"
+license: MIT
+repository-code: "https://github.com/sreckojovancevic/tezina-broja"
+keywords:
+  - bounded applicability
+  - invariance
+  - finite systems
+  - Lean 4
+  - formal verification
+  - holographic bound
+  - potential infinity
+preferred-citation:
+  type: article
+  title: "The Principle of Bounded Applicability: a Philosophical Framework with a Machine-Checked Core"
+  authors:
+    - family-names: "Jovančević"
+      given-names: "Srećko"
+  year: 2027
+  doi: "10.5281/zenodo.25861022"
+  publisher:
+    name: "Zenodo"

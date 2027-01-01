@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fancyvrb}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\fvset{frame=single,framerule=0.3pt,fontsize=\small}
+
+\newtheorem{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title{The Principle of Bounded Applicability:\\ a Philosophical Framework with a Machine-Checked Core}
+\author{Srećko Jovančević\\[2pt]
+\small Independent researcher, Belgrade, Serbia\\
+\small \url{https://github.com/sreckojovancevic}}
+\date{January 2027 \quad (version 1.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The paper states a philosophical principle, the \emph{Principle of Bounded Applicability}: a rule exists without bound, but its application is bounded by the system in which it is applied. The principle is made precise in a minimal model of rules acting on finite systems of distinguishable states (``boxes''), and its consequences are formalized and machine-checked in Lean~4. In a finite box every process repeats a state and every deterministic rule eventually cycles, with a unique tail and period whose sum does not exceed the size of the box; the boundary need not be guarded from outside when the rule itself preserves it; a transition between architectures preserves all distinctions if and only if the new architecture is not smaller; and unbounded novelty is possible if and only if capacities grow without bound, while every stage remains a finite box. A physical reading connects the model to the holographic and Margolus–Levitin bounds. The mathematics used is classical (pigeonhole principle, rho structure of iterations); the contribution is the precise formulation of a philosophical framework and a formally verified core that anyone can rebuild. What is proven, what is assumed and what is interpretation are kept explicitly apart.
+\end{abstract}
+
+\begin{center}
+\begin{minipage}{0.9\textwidth}
+\small\textbf{Sažetak (srpski).}
+Rad iznosi filozofski princip, \emph{Princip ograničene primenljivosti}: pravilo postoji bez granice, a njegova primena je ograničena sistemom u kome se primenjuje. Princip je preciziran u minimalnom modelu pravila nad konačnim sistemima razlikovljivih stanja („kutijama“), a njegove posledice su formalizovane i mašinski proverene u Lean-u 4: u konačnoj kutiji svaki proces ponavlja stanje i svako determinističko pravilo ulazi u ciklus; granicu ne mora da čuva niko spolja kad je čuva samo pravilo; prelaz između arhitektura čuva sve razlike ako i samo ako nova nije manja; neograničeno novo je moguće ako i samo ako kapaciteti rastu bez granice, pri čemu je svaka faza i dalje konačna kutija. Matematika je klasična; doprinos je precizna formulacija okvira i formalno provereno jezgro koje svako može ponovo da izgradi.
+\end{minipage}
+\end{center}
+
+\smallskip
+\noindent\textbf{Keywords:} bounded applicability; invariance; finite systems; pigeonhole principle; rho structure; Lean~4; formal verification; holographic bound; potential infinity; philosophy of information.
+
+\section{Introduction}
+
+The question that started this work was simple: can infinitely many numbers fit into one cubic centimetre? Mathematically the answer is yes: a finite interval contains infinitely many points. Physically the answer is no: if the holographic bound holds, a region of $1\,\mathrm{cm}^3$ can hold at most about $10^{66}$ distinguishable bits, whatever the material carrier (Section~\ref{sec:physics}). The gap between the two answers is not a contradiction. It is an instance of a more general distinction between a \emph{rule} and its \emph{application}.
+
+This paper does three things.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item It states the distinction as a philosophical principle (Section~\ref{sec:principle}).
+\item It makes the principle precise in a minimal mathematical model and lists its consequences as explicit claims (Sections~\ref{sec:principle}--\ref{sec:core}).
+\item It gives a formalization of those claims in Lean~4 that compiles without errors and depends only on the three standard axioms of Lean (Section~\ref{sec:repro}).
+\end{enumerate}
+
+\paragraph{What the paper is not.} It does not claim new mathematics. The results used are classical: the pigeonhole principle and the rho-shaped structure of iterated maps on finite sets, known from cycle detection \cite{knuth,pollard}. The contribution lies in the precise formulation of a philosophical framework, in the explicit separation of what is proven from what is assumed, and in a verified core that can be rebuilt by anyone. The framework is offered for critical review in that form.
+
+\section{The principle}\label{sec:principle}
+
+\begin{definition}[Rule, carrier, application]
+A \emph{rule} is a prescription for passing from one state to the next; as a description it is not limited by anything. A \emph{carrier} (or \emph{box}) is a system with a finite number $n$ of distinguishable states, its \emph{capacity}. An \emph{application} is the sequence of states obtained by applying the rule inside a carrier, starting from some initial state.
+\end{definition}
+
+\begin{quote}
+\textbf{Principle of Bounded Applicability.} A rule exists without bound; its application is bounded by the system in which it is applied.
+\end{quote}
+
+\paragraph{Rule as invariant.} Why does a rule exist ``without bound''? Because a rule is an \emph{invariant}: what stays the same while everything else is varied. Imagination supplies the variation: a carrier, a size, a material, a vocabulary can all be changed. What no variation removes is the rule itself. This is Husserl's method of eidetic variation, in which an object is freely varied in imagination and what survives every variation is its essence \cite{husserl}, and it is Klein's characterization of a geometry as the study of invariants of a group of transformations \cite{klein}: the larger the group of variations, the fewer and more abstract the invariants. The number $7$ is a simple example. In the definition of Frege and Russell it is what all seven-element sets have in common, the invariant of all one-to-one correspondences between them \cite{frege,russell}. It does nothing by itself, yet it stands, independent of any particular seven things. In this sense a rule is an invariant of a group of variations, and each application is one variation, realized in one carrier.
+
+\paragraph{Self-application.} The principle applies to itself. As a rule it is unbounded; this paper, like any written or thought formulation of it, is one bounded application in one carrier. The same holds for the theories of Husserl and Klein just cited. A principle about rules that failed to hold for itself would refute itself; this one passes that test of self-consistency.
+
+\paragraph{Three levels.} The principle separates three levels that are often merged: the rule as a possibility, the carrier that gives it a form, and the application that is actually realized. A compressed spring on a shelf is a useful picture: the law of elasticity holds, the material form exists, and the intended function is not active. The framework makes the following claims about these levels.
+
+\begin{claim}[Repetition]\label{c:rep}
+In a box with $n$ states, among any $n+1$ consecutive states of a process two are equal.
+\end{claim}
+
+\begin{claim}[Cycling]\label{c:cycle}
+If the rule is deterministic, then after the first repetition the process cycles forever. Its trajectory has a unique tail $\mu$ and period $\lambda \ge 1$ with $\mu + \lambda \le n$: after at most $n$ steps the rule produces nothing new.
+\end{claim}
+
+\begin{claim}[Boundary as invariant]\label{c:inv}
+If every single step of the rule preserves the box, the process stays in the box forever; no external guard is needed. The successor rule $x \mapsto x+1$ does not preserve any finite box and therefore needs an external wall.
+\end{claim}
+
+\begin{claim}[Walls between architectures]\label{c:wall}
+A transition from an architecture with $n_1$ states to one with $n_2$ states can preserve all distinctions if and only if $n_1 \le n_2$; if $n_2 < n_1$, at least two distinct old states are merged.
+\end{claim}
+
+\begin{claim}[Growth and dynamic architecture]\label{c:growth}
+A rule can keep producing new states forever, passing through successive architectures with walls that preserve distinctions, if and only if the capacities of the architectures are unbounded. In that case every single stage is still a finite box in which a trapped process must repeat: the invariant is not the size, but boundedness at every stage.
+\end{claim}
+
+\begin{claim}[Logic of the box]\label{c:logic}
+A universal statement (``for every $n$'') can be refuted by a finite check, but not proved by one; a statement of the form ``for every $x$ there is a $t$'' cannot even be refuted by a finite search.
+\end{claim}
+
+Claim~\ref{c:growth} expresses the distinction between \emph{potential} and \emph{actual} infinity. In the sense of Aristotle \cite{aristotle}, infinity exists as an unfinished process of construction, not as a completed object; every stage is finite and there is no last stage. This is also the position of the intuitionists \cite{brouwer}, as opposed to Cantor's completed infinite sets. The framework takes the Aristotelian side: the universe of applications is never finished.
+
+\section{The formal core}\label{sec:core}
+
+\subsection{Model}
+States are natural numbers, a box of capacity $n$ is the set $\{0,\dots,n-1\}$, a rule is a function $f:\mathbb{N}\to\mathbb{N}$, and $\mathrm{iter}\,f\,t\,x$ is the state after $t$ applications of $f$ to $x$. A process is \emph{in the box} if $\mathrm{iter}\,f\,t\,x < n$ for all $t$. The core is written in plain Lean~4 \cite{lean} without external libraries; a version over arbitrary finite types uses Mathlib (Section~\ref{sec:repro}).
+
+\subsection{Theorems}
+Table~\ref{tab:thm} lists the theorems that formalize the claims. Names refer to the Lean source.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Claim & Lean theorem & Statement \\
+\midrule
+\ref{c:rep} & \lean{ponavljanje} & if $\forall t,\ \mathrm{iter}\,f\,t\,x<n$, then $\exists\, i<j\le n$ with $\mathrm{iter}\,f\,i\,x=\mathrm{iter}\,f\,j\,x$ \\
+\ref{c:rep} & \lean{nema\_beskonacno\_novih} & no sequence in a box of size $n$ has pairwise distinct terms \\
+\ref{c:cycle} & \lean{kruzi} & $\mathrm{iter}\,f\,i\,x=\mathrm{iter}\,f\,j\,x \Rightarrow \mathrm{iter}\,f\,(i+k)\,x=\mathrm{iter}\,f\,(j+k)\,x$ \\
+\ref{c:cycle} & \lean{ro\_postoji}, \lean{ro\_jedinstven} & a rho shape $(\mu,\lambda)$ with $\lambda\ge1$, $\mu+\lambda\le n$ exists and is unique \\
+\ref{c:inv} & \lean{invarijanta}, \lean{ro\_iz\_invarijante} & if $x<n$ and $f$ maps the box into itself, the process stays in the box and has a rho shape \\
+\ref{c:inv} & \lean{naslednik\_ne\_cuva} & the successor rule preserves no nonempty finite box \\
+\ref{c:wall} & \lean{zid\_iff} & an injective transition from $n_1$ into $n_2$ states exists iff $n_1\le n_2$ \\
+\ref{c:growth} & \lean{beskonacno\_trazi\_rast} & infinitely many new states force unbounded capacities \\
+\ref{c:growth} & \lean{beskonacno\_iff\_rast\_redom} & successor through ordered phases with preserving walls gives new states forever iff capacities are unbounded \\
+\ref{c:growth} & \lean{dinamicka\_arhitektura} & with strictly growing capacities: novelty forever, no upper bound, no stage contains everything, and a process trapped in one stage repeats \\
+\ref{c:logic} & \lean{za\_svako\_oboriva} & $\neg\forall n\,P(n) \iff \exists N\,\neg\forall n<N\,P(n)$ \\
+\ref{c:logic} & \lean{za\_svako\_nedokaziva\_konacno} & for every $N$ some $P$ holds below $N$ but not everywhere \\
+\bottomrule
+\end{tabularx}
+\caption{Claims and their formalization.}\label{tab:thm}
+\end{table}
+
+\subsection{The central principle}
+The theorem \lean{centralni\_princip} collects the three structural parts in one statement:
+\begin{Verbatim}
+theorem centralni_princip :
+  (∀ n f x, (∀ t, iter f t x < n) →
+     ∃ μ lam, RoOblik f x μ lam ∧ μ + lam ≤ n ∧
+       ∀ μ' lam', RoOblik f x μ' lam' → μ' = μ ∧ lam' = lam) ∧
+  (∀ n₁ n₂, (∃ φ, (∀ a, a < n₁ → φ a < n₂) ∧
+       (∀ a b, a < b → b < n₁ → φ a ≠ φ b)) ↔ n₁ ≤ n₂) ∧
+  (∀ kap, (∃ fz, ... ) ↔ (∀ M, ∃ k, M < kap k))
+\end{Verbatim}
+In words: (1) in an architecture with $n$ states every rule, from every initial state, has a unique tail and period with $\mu+\lambda\le n$; (2) a transition preserves all distinctions iff the new architecture is not smaller; (3) the successor rule, through ordered phases with preserving walls, produces new states forever iff capacities are unbounded.
+
+\subsection{Dynamic architecture}
+The last theorem added to the core, \lean{dinamicka\_arhitektura}, states Claim~\ref{c:growth} as an invariant. For capacities $\mathit{kap}$ with $0<\mathit{kap}(0)$ and $\mathit{kap}(k)<\mathit{kap}(k+1)$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item there is a process $s$ with $s(t)<\mathit{kap}(t)$ for all $t$ and pairwise distinct values (growth is sufficient);
+\item for every bound $M$ some stage exceeds it;
+\item for every stage $k$ some state belongs to stage $k+1$ but not to stage $k$;
+\item a process confined to a single stage repeats a state (every stage is still a box).
+\end{enumerate}
+Inside each box there are ends and cycles; across boxes there is construction without a final state.
+
+\section{A physical reading}\label{sec:physics}
+
+The formal core is about abstract boxes. Its physical relevance rests on premises that are \emph{not} Lean theorems.
+
+\paragraph{Capacity.} If the holographic bound holds \cite{bekenstein,bousso}, the number of distinguishable bits in a region is at most $A/(4\,\ell_P^2\ln 2)$, where $A$ is the area of its boundary and $\ell_P$ the Planck length. For a sphere of volume $1\,\mathrm{cm}^3$ this gives about $7\times10^{65}$ bits. One gram of water carries about $4\times10^{23}$ bits of thermodynamic entropy, so its \emph{saturation} $C/H$ is of order $10^{-42}$; a black hole is the case $C=H$.
+
+\paragraph{Two budgets.} The number of states a box can hold (space, bounded by area) must be distinguished from the number of transitions it can perform (change, bounded by energy). By the Margolus–Levitin theorem \cite{margolus} a system of energy $E$ performs at most $2E/(\pi\hbar)$ orthogonal transitions per second, about $5\times10^{47}$ for the rest energy of one gram. Landauer's principle \cite{landauer} adds that erasing a bit costs at least $kT\ln2$. Claims~\ref{c:rep}--\ref{c:growth} apply to the first budget; the second bounds how fast an application can run.
+
+\paragraph{Chaos in a box.} Deterministic chaos \cite{lorenz} needs unbounded precision. In a finite box it becomes a long cycle, exactly as Claim~\ref{c:cycle} predicts. For the logistic map $x\mapsto 3.99\,x(1-x)$ in 16-bit floating point (65\,536 states) the first repetition occurs after 7 steps with a cycle of length 5; in 32-bit floating point (about $4.3\times10^9$ states) after 1\,638 steps with a cycle of length 1\,577. A never-repeating process requires an unbounded box, which is the content of Claim~\ref{c:growth}.
+
+\section{Discussion and limits}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{What is proven.} Implications about the model: \emph{if} a system is a finite box, \emph{then} Claims~\ref{c:rep}--\ref{c:logic} hold. The proofs are machine-checked.
+\item \textbf{What is assumed.} That physical systems are finite boxes in this sense, and the physical bounds of Section~\ref{sec:physics}. The holographic bound is well supported for black holes, and its general validity is an open question of quantum gravity. Whether the universe as a whole grows without bound depends on the cosmological constant and is not decided here.
+\item \textbf{What is interpretation.} The reading of rules, carriers and applications as a general philosophical framework, and the Aristotelian stance on infinity. These are proposed, not proven.
+\item \textbf{Model limits.} The model is discrete and, for Claims~\ref{c:cycle}--\ref{c:growth}, deterministic. For a random process Claim~\ref{c:rep} still holds, while Claim~\ref{c:cycle} does not.
+\item \textbf{Novelty.} The mathematics is classical. The framework's value, if any, lies in precision, in the separation of levels and in verifiability.
+\end{itemize}
+
+\section{Reproducibility}\label{sec:repro}
+
+All sources are public under the MIT licence in the repository \url{https://github.com/sreckojovancevic/tezina-broja} (this version: commit \texttt{18b70da}).
+\begin{Verbatim}
+cd lean && lake build      # Lean 4 v4.37.1, no external libraries
+# Build completed successfully (33 jobs)
+\end{Verbatim}
+The build was checked independently on two machines. \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for the main theorems; there is no \texttt{sorry}. The directory \texttt{lean-mathlib} contains versions of Claims~\ref{c:rep}, \ref{c:cycle} and \ref{c:wall} over arbitrary finite types (Lean v4.38.0-rc2 with Mathlib). The numbers in Section~\ref{sec:physics} are produced by the scripts \texttt{provera.py} and \texttt{haos\_kutija.py} in the same repository.
+
+\section*{Acknowledgments and declaration of AI use}
+The principle, the philosophical framework and the questions that shaped this work are the author's. The Lean formalization, the checking of numbers and physical references, and the drafting of this text in English were done in collaboration with \textbf{Claude} (Anthropic, model Claude Opus~5.5), which wrote the proofs under the author's direction. Earlier versions of the formalization were reviewed, at the author's request, by ChatGPT (structure and central theorem), DeepSeek (energy model) and Perplexity (caveats in the text). All claims were checked by running the code; responsibility for the content rests with the author.
+
+\begin{thebibliography}{99}\small
+\bibitem{aristotle} Aristotle, \emph{Physics}, Book III, chapters 4--8.
+\bibitem{bekenstein} J.~D. Bekenstein, Universal upper bound on the entropy-to-energy ratio for bounded systems, \emph{Phys. Rev. D} 23 (1981) 287--298.
+\bibitem{bousso} R.~Bousso, The holographic principle, \emph{Rev. Mod. Phys.} 74 (2002) 825--874.
+\bibitem{brouwer} L.~E.~J. Brouwer, Intuitionism and formalism, \emph{Bull. Amer. Math. Soc.} 20 (1913) 81--96.
+\bibitem{frege} G.~Frege, \emph{Die Grundlagen der Arithmetik}, Koebner, Breslau, 1884, §§62--68.
+\bibitem{husserl} E.~Husserl, \emph{Erfahrung und Urteil}, ed. L.~Landgrebe, Academia, Prague, 1939, §§86--93 (eidetic variation).
+\bibitem{klein} F.~Klein, Vergleichende Betrachtungen über neuere geometrische Forschungen (Erlangen programme), Deichert, Erlangen, 1872.
+\bibitem{knuth} D.~E. Knuth, \emph{The Art of Computer Programming}, Vol.~2, 3rd ed., Addison-Wesley, 1997, §3.1, exercises 6--7 (Floyd's cycle detection).
+\bibitem{landauer} R.~Landauer, Irreversibility and heat generation in the computing process, \emph{IBM J. Res. Dev.} 5 (1961) 183--191.
+\bibitem{lean} L.~de~Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, in: \emph{CADE-28}, LNCS 12699, Springer, 2021, 625--635.
+\bibitem{lorenz} E.~N. Lorenz, Deterministic nonperiodic flow, \emph{J. Atmos. Sci.} 20 (1963) 130--141.
+\bibitem{margolus} N.~Margolus, L.~B. Levitin, The maximum speed of dynamical evolution, \emph{Physica D} 120 (1998) 188--195.
+\bibitem{pollard} J.~M. Pollard, A Monte Carlo method for factorization, \emph{BIT} 15 (1975) 331--334.
+\bibitem{russell} B.~Russell, \emph{Introduction to Mathematical Philosophy}, Allen \& Unwin, London, 1919, ch.~2.
+\end{thebibliography}
+
+\end{document}
