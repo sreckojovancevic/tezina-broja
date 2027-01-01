@@ -24,25 +24,25 @@
 \author{Srećko Jovančević\\[2pt]
 \small Independent researcher, Belgrade, Serbia\\
 \small \url{https://github.com/sreckojovancevic}}
-\date{January 2027 \quad (version 1.1)}
+\date{January 2027 \quad (version 1.2)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-The paper states a philosophical principle, the \emph{Principle of Bounded Applicability}: a rule exists without bound, but its application is bounded by the system in which it is applied. The principle is made precise in a minimal model of rules acting on finite systems of distinguishable states (``boxes''), and its consequences are formalized and machine-checked in Lean~4. In a finite box every process repeats a state and every deterministic rule eventually cycles, with a unique tail and period whose sum does not exceed the size of the box; the boundary need not be guarded from outside when the rule itself preserves it; a transition between architectures preserves all distinctions if and only if the new architecture is not smaller; and unbounded novelty is possible if and only if capacities grow without bound, while every stage remains a finite box. A physical reading connects the model to the holographic and Margolus–Levitin bounds. The mathematics used is classical (pigeonhole principle, rho structure of iterations); the contribution is the precise formulation of a philosophical framework and a formally verified core that anyone can rebuild. What is proven, what is assumed and what is interpretation are kept explicitly apart.
+The paper states a philosophical principle, the \emph{Principle of Bounded Applicability}: a rule exists without bound, but its application is bounded by the system in which it is applied. The principle is made precise in a minimal model of rules acting on finite systems of distinguishable states (``boxes''), and its consequences are formalized and machine-checked in Lean~4. In a finite box every process repeats a state and every deterministic rule eventually cycles, with a unique tail and period whose sum does not exceed the size of the box; the boundary need not be guarded from outside when the rule itself preserves it; a transition between architectures preserves all distinctions if and only if the new architecture is not smaller; unbounded novelty is possible if and only if capacities grow without bound, while every stage remains a finite box; and when growth is decided by an internal condition of sustainability, capacity is unbounded if and only if that condition holds again and again, and otherwise the system settles into a stable box. A physical reading connects the model to the holographic and Margolus–Levitin bounds. The mathematics used is classical (pigeonhole principle, rho structure of iterations); the contribution is the precise formulation of a philosophical framework and a formally verified core that anyone can rebuild. What is proven, what is assumed and what is interpretation are kept explicitly apart.
 \end{abstract}
 
 \begin{center}
 \begin{minipage}{0.9\textwidth}
 \small\textbf{Sažetak (srpski).}
-Rad iznosi filozofski princip, \emph{Princip ograničene primenljivosti}: pravilo postoji bez granice, a njegova primena je ograničena sistemom u kome se primenjuje. Princip je preciziran u minimalnom modelu pravila nad konačnim sistemima razlikovljivih stanja („kutijama“), a njegove posledice su formalizovane i mašinski proverene u Lean-u 4: u konačnoj kutiji svaki proces ponavlja stanje i svako determinističko pravilo ulazi u ciklus; granicu ne mora da čuva niko spolja kad je čuva samo pravilo; prelaz između arhitektura čuva sve razlike ako i samo ako nova nije manja; neograničeno novo je moguće ako i samo ako kapaciteti rastu bez granice, pri čemu je svaka faza i dalje konačna kutija. Matematika je klasična; doprinos je precizna formulacija okvira i formalno provereno jezgro koje svako može ponovo da izgradi.
+Rad iznosi filozofski princip, \emph{Princip ograničene primenljivosti}: pravilo postoji bez granice, a njegova primena je ograničena sistemom u kome se primenjuje. Princip je preciziran u minimalnom modelu pravila nad konačnim sistemima razlikovljivih stanja („kutijama“), a njegove posledice su formalizovane i mašinski proverene u Lean-u 4: u konačnoj kutiji svaki proces ponavlja stanje i svako determinističko pravilo ulazi u ciklus; granicu ne mora da čuva niko spolja kad je čuva samo pravilo; prelaz između arhitektura čuva sve razlike ako i samo ako nova nije manja; neograničeno novo je moguće ako i samo ako kapaciteti rastu bez granice, pri čemu je svaka faza i dalje konačna kutija; a kad o rastu odlučuje unutrašnji uslov održivosti, kapacitet je neograničen ako i samo ako se taj uslov uvek iznova ispunjava, a inače se sistem stabilizuje u konačnoj kutiji. Matematika je klasična; doprinos je precizna formulacija okvira i formalno provereno jezgro koje svako može ponovo da izgradi.
 \end{minipage}
 \end{center}
 
 \smallskip
-\noindent\textbf{Keywords:} bounded applicability; invariance; finite systems; pigeonhole principle; rho structure; Lean~4; formal verification; holographic bound; potential infinity; philosophy of information.
+\noindent\textbf{Keywords:} bounded applicability; invariance; self-sustaining growth; autopoiesis; finite systems; pigeonhole principle; rho structure; Lean~4; formal verification; holographic bound; potential infinity; philosophy of information.
 
 \section{Introduction}
 
@@ -93,6 +93,10 @@ A transition from an architecture with $n_1$ states to one with $n_2$ states can
 A rule can keep producing new states forever, passing through successive architectures with walls that preserve distinctions, if and only if the capacities of the architectures are unbounded. In that case every single stage is still a finite box in which a trapped process must repeat: the invariant is not the size, but boundedness at every stage.
 \end{claim}
 
+\begin{claim}[Self-sustaining growth]\label{c:self}
+If the invariant of self-boundedness is part of the blueprint, the system can decide its own growth: a stage is enlarged only when an internal condition of sustainability holds. Capacity is then unbounded if and only if sustainability holds again and again; otherwise the system settles into a finite box, in which a trapped process repeats.
+\end{claim}
+
 \begin{claim}[Logic of the box]\label{c:logic}
 A universal statement (``for every $n$'') can be refuted by a finite check, but not proved by one; a statement of the form ``for every $x$ there is a $t$'' cannot even be refuted by a finite search.
 \end{claim}
@@ -123,6 +127,8 @@ Claim & Lean theorem & Statement \\
 \ref{c:growth} & \lean{beskonacno\_trazi\_rast} & infinitely many new states force unbounded capacities \\
 \ref{c:growth} & \lean{beskonacno\_iff\_rast\_redom} & successor through ordered phases with preserving walls gives new states forever iff capacities are unbounded \\
 \ref{c:growth} & \lean{dinamicka\_arhitektura} & with strictly growing capacities: novelty forever, no upper bound, no stage contains everything, and a process trapped in one stage repeats \\
+\ref{c:self} & \lean{samoodrzivi\_rast} & capacity grows by one exactly at sustainable stages; it is unbounded iff sustainable stages occur after every time \\
+\ref{c:self} & \lean{neodrziv\_kutija} & if sustainability stops at time $N$, capacity never exceeds $\mathit{kap}(N)$ and a process trapped there repeats \\
 \ref{c:logic} & \lean{za\_svako\_oboriva} & $\neg\forall n\,P(n) \iff \exists N\,\neg\forall n<N\,P(n)$ \\
 \ref{c:logic} & \lean{za\_svako\_nedokaziva\_konacno} & for every $N$ some $P$ holds below $N$ but not everywhere \\
 \bottomrule
@@ -132,6 +138,7 @@ Claim & Lean theorem & Statement \\
 
 \subsection{The central principle}
 The theorem \lean{centralni\_princip} collects the three structural parts in one statement:
+\noindent\begin{minipage}{\linewidth}
 \begin{Verbatim}
 theorem centralni_princip :
   (∀ n f x, (∀ t, iter f t x < n) →
@@ -141,6 +148,7 @@ theorem centralni_princip :
        (∀ a b, a < b → b < n₁ → φ a ≠ φ b)) ↔ n₁ ≤ n₂) ∧
   (∀ kap, (∃ fz, ... ) ↔ (∀ M, ∃ k, M < kap k))
 \end{Verbatim}
+\end{minipage}
 In words: (1) in an architecture with $n$ states every rule, from every initial state, has a unique tail and period with $\mu+\lambda\le n$; (2) a transition preserves all distinctions iff the new architecture is not smaller; (3) the successor rule, through ordered phases with preserving walls, produces new states forever iff capacities are unbounded.
 
 \subsection{Dynamic architecture}
@@ -152,6 +160,13 @@ The last theorem added to the core, \lean{dinamicka\_arhitektura}, states Claim~
 \item a process confined to a single stage repeats a state (every stage is still a box).
 \end{enumerate}
 Inside each box there are ends and cycles; across boxes there is construction without a final state.
+
+\subsection{Self-sustaining growth}
+In \lean{dinamicka\_arhitektura} growth is imposed from outside. In \lean{samoodrzivi\_rast} the system decides. Given an initial capacity $k_0$ and an arbitrary internal condition $o:\mathbb{N}\to\{\mathrm{true},\mathrm{false}\}$ (``stage $k$ is sustainable''), capacity evolves as
+\[
+\mathit{kap}(0)=k_0,\qquad \mathit{kap}(k+1)=\begin{cases}\mathit{kap}(k)+1 & \text{if } o(k),\\ \mathit{kap}(k) & \text{otherwise.}\end{cases}
+\]
+The theorem states that $\mathit{kap}$ is unbounded if and only if for every $N$ there is a sustainable stage $k\ge N$. If sustainability stops at some time $N$, capacity stays at $\mathit{kap}(N)$ forever and every process confined to it repeats (\lean{neodrziv\_kutija}). The same blueprint thus yields either growth without end or a stable box, and the decision lies inside the system. This is the formal content of a system that sets its own boundary and expands when it finds itself sustainable, close in spirit to autopoiesis, in which a system produces its own boundary \cite{maturana}. The word ``living'' is used here only in that formal sense; the theorem says nothing about what sustainability is, only what follows when it is part of the rule.
 
 \section{A physical reading}\label{sec:physics}
 
@@ -175,10 +190,10 @@ The formal core is about abstract boxes. Its physical relevance rests on premise
 
 \section{Reproducibility}\label{sec:repro}
 
-All sources are public under the MIT licence in the repository \url{https://github.com/sreckojovancevic/tezina-broja} (this version: commit \texttt{18b70da}).
+All sources are public under the MIT licence in the repository \url{https://github.com/sreckojovancevic/tezina-broja} (the version described here is tagged \texttt{rad-v1.2}).
 \begin{Verbatim}
 cd lean && lake build      # Lean 4 v4.37.1, no external libraries
-# Build completed successfully (33 jobs)
+# Build completed successfully (35 jobs)
 \end{Verbatim}
 The build was checked independently on two machines. \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for the main theorems; there is no \texttt{sorry}. The directory \texttt{lean-mathlib} contains versions of Claims~\ref{c:rep}, \ref{c:cycle} and \ref{c:wall} over arbitrary finite types (Lean v4.38.0-rc2 with Mathlib). The numbers in Section~\ref{sec:physics} are produced by the scripts \texttt{provera.py} and \texttt{haos\_kutija.py} in the same repository.
 
@@ -198,6 +213,7 @@ The principle, the philosophical framework and the questions that shaped this wo
 \bibitem{lean} L.~de~Moura, S.~Ullrich, The Lean 4 theorem prover and programming language, in: \emph{CADE-28}, LNCS 12699, Springer, 2021, 625--635.
 \bibitem{lorenz} E.~N. Lorenz, Deterministic nonperiodic flow, \emph{J. Atmos. Sci.} 20 (1963) 130--141.
 \bibitem{margolus} N.~Margolus, L.~B. Levitin, The maximum speed of dynamical evolution, \emph{Physica D} 120 (1998) 188--195.
+\bibitem{maturana} H.~R. Maturana, F.~J. Varela, \emph{Autopoiesis and Cognition: The Realization of the Living}, Reidel, Dordrecht, 1980.
 \bibitem{pollard} J.~M. Pollard, A Monte Carlo method for factorization, \emph{BIT} 15 (1975) 331--334.
 \bibitem{russell} B.~Russell, \emph{Introduction to Mathematical Philosophy}, Allen \& Unwin, London, 1919, ch.~2.
 \end{thebibliography}
