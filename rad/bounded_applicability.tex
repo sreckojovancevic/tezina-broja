@@ -138,7 +138,8 @@ Claim & Lean theorem & Statement \\
 
 \subsection{The central principle}
 The theorem \lean{centralni\_princip} collects the three structural parts in one statement:
-\noindent\begin{minipage}{\linewidth}
+
+\smallskip\noindent\begin{minipage}{\linewidth}
 \begin{Verbatim}
 theorem centralni_princip :
   (∀ n f x, (∀ t, iter f t x < n) →
@@ -149,7 +150,8 @@ theorem centralni_princip :
   (∀ kap, (∃ fz, ... ) ↔ (∀ M, ∃ k, M < kap k))
 \end{Verbatim}
 \end{minipage}
-In words: (1) in an architecture with $n$ states every rule, from every initial state, has a unique tail and period with $\mu+\lambda\le n$; (2) a transition preserves all distinctions iff the new architecture is not smaller; (3) the successor rule, through ordered phases with preserving walls, produces new states forever iff capacities are unbounded.
+
+\smallskip\noindent In words: (1) in an architecture with $n$ states every rule, from every initial state, has a unique tail and period with $\mu+\lambda\le n$; (2) a transition preserves all distinctions iff the new architecture is not smaller; (3) the successor rule, through ordered phases with preserving walls, produces new states forever iff capacities are unbounded.
 
 \subsection{Dynamic architecture}
 The last theorem added to the core, \lean{dinamicka\_arhitektura}, states Claim~\ref{c:growth} as an invariant. For capacities $\mathit{kap}$ with $0<\mathit{kap}(0)$ and $\mathit{kap}(k)<\mathit{kap}(k+1)$:
